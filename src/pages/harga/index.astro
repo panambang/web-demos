@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { url, rupiah, PORTFOLIO, BRAND, OWNER } from '../../lib/util';
+import { url, rupiah, BRAND } from '../../lib/util';
 import { kategori, included, addons, maintenance, steps, faqs, waTo, EMAIL, mailto, freeSample } from '../../data/harga';
 
 const CHECK = 'M5 12.5l4.5 4.5L19 7.5';
@@ -295,7 +295,7 @@ const order = (cat: string, name: string) =>
   <footer class="border-t border-slate-800">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-slate-500">
       <p>
-        © 2026 {BRAND}, dikelola oleh <a href={PORTFOLIO} class="text-slate-300 hover:underline">{OWNER}</a>. Harga dapat berubah
+        © 2026 {BRAND}. Harga dapat berubah
         sewaktu-waktu.
       </p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2">

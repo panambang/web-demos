@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url, BRAND, OWNER } from '../lib/util';
+import { url, BRAND } from '../lib/util';
 import { freeSample } from '../data/harga';
 
 const WA_ICON =
@@ -146,7 +146,7 @@ const demos = [
 
     <p class="mt-16 text-sm text-slate-500">
       Semua nama bisnis, orang, harga, dan ulasan di ketujuh demo ini fiktif. Foto restoran, klub motor, dan komunitas mancing dari Unsplash, video dari Pexels. Dibuat oleh{' '}
-      <a href={url('harga')} class="text-slate-300 underline-offset-2 hover:underline">{BRAND}</a> ({OWNER}).
+      <a href={url('harga')} class="text-slate-300 underline-offset-2 hover:underline">{BRAND}</a>.
     </p>
   </main>
 </Base>
