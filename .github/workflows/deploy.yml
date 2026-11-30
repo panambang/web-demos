@@ -19,8 +19,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Project page lives at https://panambang.github.io/web-demos/
-      BASE_PATH: /web-demos
+      # Served at the root of the custom domain https://digital.mogacuan.id/
+      BASE_PATH: /
     steps:
       - name: Checkout
         uses: actions/checkout@v7

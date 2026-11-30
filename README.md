@@ -34,7 +34,7 @@ npm run dev      # http://localhost:4321
 npm run build    # static files in dist/
 ```
 
-Live at https://panambang.github.io/web-demos/ (deployed by `.github/workflows/deploy.yml` on every push to `main`).
+Live at https://digital.mogacuan.id/ (GitHub Pages custom domain; old panambang.github.io/web-demos/ links redirect there; deployed by `.github/workflows/deploy.yml` on every push to `main`).
 
 To serve under a sub-path (e.g. `/demos` on the portfolio), build with `BASE_PATH=/demos npm run build`.
 
