@@ -5,7 +5,8 @@
  */
 export const WA_NUMBER = '6285117303062';
 
-export const EMAIL = 'mogacuan.id@gmail.com';
+// Brand address on Cloudflare Email Routing; forwards to the brand Gmail.
+export const EMAIL = 'halo@mogacuan.id';
 export const mailto = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 
 export const waTo = (text: string) =>
