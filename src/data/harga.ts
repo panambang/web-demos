@@ -199,7 +199,7 @@ export const faqs = [
   },
   {
     q: 'Berapa biaya di tahun kedua?',
-    a: 'Untuk landing page dan company profile sekitar Rp300.000 per tahun (domain dan hosting). Untuk toko online WooCommerce sekitar Rp1,2 juta per tahun. Biaya ini sudah termasuk jika Anda berlangganan paket pemeliharaan bulanan.',
+    a: 'Untuk landing page sekitar Rp250.000 per tahun, hanya perpanjangan domain. Hosting tetap gratis selama website dikelola oleh kami. Untuk company profile sekitar Rp300.000 per tahun (domain dan hosting). Untuk toko online WooCommerce sekitar Rp1,2 juta per tahun. Biaya ini sudah termasuk jika Anda berlangganan paket pemeliharaan bulanan.',
   },
   {
     q: 'Apakah saya bisa mengubah isi website sendiri?',

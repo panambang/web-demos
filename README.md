@@ -12,7 +12,9 @@ Seven demo sites for fictional Indonesian businesses and communities, used as po
 | `/klub-motor` | Jejak Aspal Touring Club: motorcycle touring club | Company Profile Komunitas (event calendar with quotas, riding formation & hand signals, chapters, board, gallery lightbox, merch, join form with live member card → WA) |
 | `/mancing` | Joran Senja: fishing community | Community site (video, members, schedule, gallery) |
 
-Also `/harga`: the real pricelist for the website service (prices in `src/data/harga.ts`). It's the only indexable page. Set `WA_NUMBER` in that file to route its WhatsApp buttons to your number.
+Also `/harga`: the real pricelist for the website service (prices in `src/data/harga.ts`). Set `WA_NUMBER` in that file to route its WhatsApp buttons to your number.
+
+And `/kenapa-website`: why an UMKM needs a website, with two calculators, for WhatsApp chats and the Instagram bio. Every number on it needs a source in its `sources` list; its prices are written in the page itself, so update them together with `harga.ts`. These two are the only indexable pages.
 
 Stack: Astro 7 + Tailwind 4, static output. The klinik, catering, toko and wedding demos use inline SVG art only. The fishing demo uses real photos (optimized to WebP by `astro:assets`) and short MP4 clips that load only when scrolled into view and are skipped on data-saver.
 
