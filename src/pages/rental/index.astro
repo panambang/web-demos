@@ -1,0 +1,667 @@
+---
+import '@fontsource-variable/big-shoulders';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { rupiah, wa, url, BRAND } from '../../lib/util';
+import { photo, srcset } from '../../lib/unsplash';
+import { biz, img, units, durations, drop, services, rules, steps, reviews, faq } from '../../data/rental';
+
+const general = wa(`Halo ${biz.name}, saya lihat dari website. Mau tanya unit yang kosong.`);
+const classes = ['Semua', ...new Set(units.map((u) => u.cls))];
+const I = {
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  seat: 'M7 4v9h10M7 13l-1 7M17 13l1 7M9 4h4',
+  gear: 'M6 4v16M12 4v16M18 4v8M6 12h12',
+  fuel: 'M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h4',
+  cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  wa: 'M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.6l-4.5.9zM9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.4-1.9-1-1 .8c-1.2-.5-2.2-1.5-2.7-2.7l.8-1-1-1.9z',
+  pin: 'M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  shield: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z',
+  minus: 'M5 12h14',
+  plus: 'M12 5v14M5 12h14',
+  plane: 'M10.5 13.5L3 11l1.5-1.5 7.5 1 4-4.5a1.8 1.8 0 0 1 2.5 2.5l-4.5 4 1 7.5L13.5 21l-2.5-7.5',
+};
+const today = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+const hours = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}.00`);
+---
+
+<Base
+  title={`${biz.name} — Sewa Mobil Surabaya, Lepas Kunci & Dengan Sopir`}
+  description="Rental mobil Surabaya: Avanza, Innova, Fortuner, Hiace, Carnival. Harga harian, mingguan, bulanan. Antar ke Bandara Juanda. Cek harga & booking lewat WhatsApp."
+  bodyClass="lj"
+  themeColor="#14161a"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://images.unsplash.com" />
+  </Fragment>
+  <script is:inline>document.documentElement.classList.add('js');</script>
+
+  <header class="lj-header sticky top-0 z-40">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5" aria-label={`${biz.name}, kembali ke atas`}>
+        <span class="lj-plate hidden sm:inline-flex" aria-hidden="true"><b>L</b> 4JUR <i>16</i></span>
+        <span class="leading-none">
+          <span class="f-sign block text-2xl font-extrabold tracking-wide uppercase">Lajur</span>
+          <span class="block text-[11px] font-semibold tracking-[.2em] whitespace-nowrap text-[var(--mute)] uppercase">Rent car · Surabaya</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex" aria-label="Utama">
+        <a href="#armada" class="lj-link">Armada</a>
+        <a href="#layanan" class="lj-link">Layanan</a>
+        <a href="#syarat" class="lj-link">Syarat</a>
+        <a href="#ulasan" class="lj-link">Ulasan</a>
+        <a href="#kontak" class="lj-link">Kontak</a>
+      </nav>
+      <a href="#cek" class="lj-btn lj-btn-sm whitespace-nowrap">Cek harga</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="lj-hero relative isolate overflow-hidden">
+      <picture>
+        <source media="(min-width: 1024px)" srcset={srcset(img.hero, 0.56, [1280, 1600, 2000])} sizes="100vw" />
+        <img
+          src={photo(img.hero, 800, 1000)}
+          srcset={srcset(img.hero, 1.25, [480, 800, 1100])}
+          sizes="100vw"
+          width="800"
+          height="1000"
+          fetchpriority="high"
+          decoding="async"
+          alt="Toyota Innova putih parkir di depan bangunan bata"
+          class="lj-hero-img absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+      </picture>
+      <div class="lj-hero-shade absolute inset-0 -z-10"></div>
+
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 pt-14 pb-24 sm:px-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end lg:pt-24 lg:pb-32">
+        <div class="lj-rise">
+          <p class="lj-eyebrow">Rental mobil {biz.city} · sejak {biz.since}</p>
+          <h1 class="f-sign mt-4 text-[3.4rem] leading-[.88] font-extrabold uppercase sm:text-7xl lg:text-[6.2rem]">
+            Unit bersih.<br /><span class="text-[var(--marka)]">Harga jelas.</span><br />Siap jalan.
+          </h1>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">
+            Lepas kunci atau dengan sopir, harian sampai bulanan. Harga di bawah ini harga asli, bukan "mulai dari" yang berubah pas di-chat.
+          </p>
+          <ul class="mt-7 flex flex-wrap gap-2.5 text-sm font-semibold">
+            <li class="lj-pill"><span class="text-[var(--marka)]">★</span> {biz.rating} · {biz.reviews} ulasan Google</li>
+            <li class="lj-pill">{biz.units} unit, maks. 3 tahun</li>
+            <li class="lj-pill">Siaga 24 jam</li>
+          </ul>
+        </div>
+
+        <!-- Price checker -->
+        <form id="cek" class="lj-card lj-rise" style="--rd: .15s" data-calc novalidate>
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="f-sign text-3xl font-extrabold uppercase">Cek harga</h2>
+            <span class="lj-avail" data-avail>Unit tersedia</span>
+          </div>
+          <label class="lj-field mt-4">
+            <span>Unit</span>
+            <select id="c-unit">
+              {units.map((u) => <option value={u.id}>{u.name}</option>)}
+            </select>
+          </label>
+          <fieldset class="mt-3">
+            <legend class="sr-only">Layanan</legend>
+            <div class="lj-seg" role="radiogroup">
+              <label><input type="radio" name="mode" value="self" checked class="sr-only" /><span>Lepas kunci</span></label>
+              <label><input type="radio" name="mode" value="driver" class="sr-only" /><span>Dengan sopir</span></label>
+            </div>
+            <p class="mt-1.5 text-xs text-[var(--mute)]" data-mode-note hidden>Unit ini hanya tersedia dengan sopir.</p>
+          </fieldset>
+          <div class="mt-3 grid grid-cols-2 gap-3">
+            <label class="lj-field">
+              <span>Tanggal ambil</span>
+              <input id="c-date" type="date" min={today} value={today} />
+            </label>
+            <label class="lj-field">
+              <span>Jam</span>
+              <select id="c-hour">
+                {hours.map((h) => <option selected={h === '08.00'}>{h}</option>)}
+              </select>
+            </label>
+          </div>
+          <div class="mt-3 grid grid-cols-[auto_1fr] items-end gap-3">
+            <div class="lj-field">
+              <span>Lama sewa</span>
+              <div class="lj-step">
+                <button type="button" data-step="-1" aria-label="Kurangi hari"><Icon d={I.minus} class="h-4 w-4" /></button>
+                <input id="c-days" type="number" inputmode="numeric" min="1" max="60" value="2" aria-label="Jumlah hari" />
+                <button type="button" data-step="1" aria-label="Tambah hari"><Icon d={I.plus} class="h-4 w-4" /></button>
+              </div>
+            </div>
+            <label class="lj-field">
+              <span>Serah terima</span>
+              <select id="c-drop">
+                {drop.map((d) => <option value={d.id}>{d.label}{d.fee ? ` (+${rupiah(d.fee)})` : ''}</option>)}
+              </select>
+            </label>
+          </div>
+
+          <div class="lj-ticket mt-5" aria-live="polite">
+            <div class="flex justify-between gap-3 text-sm"><span data-line-base>—</span><span data-val-base>—</span></div>
+            <div class="flex justify-between gap-3 text-sm text-[var(--marka)]" data-row-off hidden><span data-line-off>Diskon</span><span data-val-off>—</span></div>
+            <div class="flex justify-between gap-3 text-sm" data-row-drop hidden><span>Antar</span><span data-val-drop>—</span></div>
+            <div class="lj-ticket-total mt-3 flex items-end justify-between gap-3 pt-3">
+              <span class="text-xs font-semibold tracking-widest text-[var(--mute)] uppercase">Perkiraan total</span>
+              <span class="f-sign text-4xl font-extrabold" data-total>—</span>
+            </div>
+            <p class="mt-1 text-xs text-[var(--mute)]" data-back>—</p>
+          </div>
+          <a href={general} target="_blank" rel="noopener" class="lj-btn mt-4 w-full justify-center" data-send>
+            <Icon d={I.wa} class="h-5 w-5" /> Booking lewat WhatsApp
+          </a>
+          <p class="mt-2 text-center text-xs text-[var(--mute)]">BBM & tol tidak termasuk. Belum bayar apa pun sampai unit dikonfirmasi.</p>
+        </form>
+      </div>
+
+      <div class="lj-road absolute inset-x-0 bottom-0" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="lj-marquee-wrap" aria-hidden="true"><div class="lj-marquee">
+      <div class="lj-marquee-track">
+        {[0, 1].map(() => (
+          <div class="flex shrink-0 items-center">
+            {['Lepas kunci', 'Dengan sopir', 'Antar Bandara Juanda', 'Harian', 'Mingguan', 'Bulanan', 'Luar kota'].map((m) => (
+              <span class="f-sign flex items-center px-5 text-2xl font-extrabold whitespace-nowrap uppercase sm:text-3xl">
+                {m}<span class="lj-chevron ml-10"></span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div></div>
+
+    <!-- Fleet -->
+    <section id="armada" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div data-reveal>
+          <p class="lj-eyebrow">Armada</p>
+          <h2 class="f-sign mt-2 text-5xl leading-none font-extrabold uppercase sm:text-6xl">Pilih unitnya,<br />harganya sudah di sini.</h2>
+        </div>
+        <div class="lj-seg lj-seg-dark" role="radiogroup" aria-label="Lama sewa" data-reveal>
+          {durations.map((d, i) => (
+            <label><input type="radio" name="dur" value={d.id} checked={i === 0} class="sr-only" /><span>{d.label}</span></label>
+          ))}
+        </div>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter kelas mobil" data-reveal>
+        {classes.map((c, i) => <button type="button" class="lj-chip" aria-pressed={String(i === 0)} data-filter={c}>{c}</button>)}
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {units.map((u, i) => (
+          <article class="lj-unit" data-unit={u.id} data-cls={u.cls} data-reveal style={`--rd:${(i % 3) * 0.08}s`}>
+            <div class="lj-unit-photo">
+              <img src={photo(u.photo, 640, 420)} srcset={srcset(u.photo, 0.66, [400, 640, 900])} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" width="640" height="420" loading="lazy" decoding="async" alt={`Ilustrasi ${u.name}`} />
+              <span class="lj-badge">{u.cls}</span>
+              <span class="lj-stock">{u.stock} unit</span>
+            </div>
+            <div class="p-5">
+              <h3 class="f-sign text-[1.7rem] leading-none font-extrabold uppercase">{u.name}</h3>
+              <p class="mt-1.5 text-sm text-[var(--mute)]">{u.note}</p>
+              <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-semibold">
+                <li class="flex items-center gap-1.5"><Icon d={I.seat} class="h-4 w-4 text-[var(--marka)]" />{u.seats} kursi</li>
+                <li class="flex items-center gap-1.5"><Icon d={I.gear} class="h-4 w-4 text-[var(--marka)]" />{u.trans}</li>
+                <li class="flex items-center gap-1.5"><Icon d={I.fuel} class="h-4 w-4 text-[var(--marka)]" />{u.fuel}</li>
+                <li class="flex items-center gap-1.5"><Icon d={I.cal} class="h-4 w-4 text-[var(--marka)]" />{u.year}</li>
+              </ul>
+              <dl class="lj-prices mt-5">
+                <div>
+                  <dt>Lepas kunci</dt>
+                  <dd data-price="self" data-base={u.self ?? ''}>{u.self ? <>{rupiah(u.self)}<small>/hari</small></> : <span class="text-sm text-[var(--mute)]">Hanya dengan sopir</span>}</dd>
+                </div>
+                <div>
+                  <dt>Dengan sopir</dt>
+                  <dd data-price="driver" data-base={u.driver}>{rupiah(u.driver)}<small>/hari</small></dd>
+                </div>
+              </dl>
+              <button type="button" class="lj-btn lj-btn-ghost mt-5 w-full justify-center" data-pick={u.id}>Pilih unit ini <Icon d={I.arrow} class="h-4 w-4" /></button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-5 text-xs text-[var(--mute)]">Harga lepas kunci per 24 jam, dengan sopir per 12 jam. Mingguan hemat 10%, bulanan hemat 25%. Foto adalah ilustrasi kelas unit.</p>
+    </section>
+
+    <!-- Services -->
+    <section id="layanan" class="lj-band py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="max-w-2xl" data-reveal>
+          <p class="lj-eyebrow">Layanan</p>
+          <h2 class="f-sign mt-2 text-5xl leading-none font-extrabold uppercase sm:text-6xl">Bukan cuma sewa mobil.</h2>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          {services.map((s, i) => (
+            <article class="lj-service group" data-reveal style={`--rd:${(i % 2) * 0.1}s`}>
+              <img src={photo(s.photo, 900, 560)} srcset={srcset(s.photo, 0.62, [480, 900, 1200])} sizes="(min-width:768px) 45vw, 92vw" width="900" height="560" loading="lazy" decoding="async" alt="" />
+              <div class="lj-service-body">
+                <h3 class="f-sign text-3xl font-extrabold uppercase">{s.title}</h3>
+                <p class="mt-2 max-w-md text-sm leading-relaxed text-white/80">{s.text}</p>
+                <p class="mt-3 text-sm font-bold">mulai <span class="text-[var(--marka)]">{rupiah(s.from)}</span></p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Requirements -->
+    <section id="syarat" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <div class="max-w-2xl" data-reveal>
+        <p class="lj-eyebrow">Syarat sewa</p>
+        <h2 class="f-sign mt-2 text-5xl leading-none font-extrabold uppercase sm:text-6xl">Siapkan ini, 15 menit beres.</h2>
+      </div>
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        <div class="lj-doc lg:col-span-2" data-reveal>
+          <div class="lj-doc-head"><Icon d={I.shield} class="h-5 w-5" /> Lepas kunci</div>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {rules.self.map((r, i) => (
+              <li class="lj-tick" style={`--td:${i * 0.12}s`}><span><Icon d={I.check} class="h-4 w-4" /></span>{r}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="lj-doc" data-reveal style="--rd:.1s">
+          <div class="lj-doc-head"><Icon d={I.seat} class="h-5 w-5" /> Dengan sopir</div>
+          <ul class="mt-4 grid gap-3">
+            {rules.driver.map((r, i) => (
+              <li class="lj-tick" style={`--td:${i * 0.12}s`}><span><Icon d={I.check} class="h-4 w-4" /></span>{r}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <ul class="mt-5 grid gap-3 text-sm text-[var(--mute)] sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {rules.terms.map((t) => <li class="lj-term">{t}</li>)}
+      </ul>
+    </section>
+
+    <!-- Steps -->
+    <section class="lj-band py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="max-w-2xl" data-reveal>
+          <p class="lj-eyebrow">Cara sewa</p>
+          <h2 class="f-sign mt-2 text-5xl leading-none font-extrabold uppercase sm:text-6xl">Empat langkah, satu chat.</h2>
+        </div>
+        <ol class="lj-steps mt-12" data-steps>
+          {steps.map((s, i) => (
+            <li data-reveal style={`--rd:${i * 0.12}s`}>
+              <span class="lj-step-no f-sign">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-4 text-lg font-bold">{s.t}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-white/70">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="ulasan" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div>
+          <p class="lj-eyebrow">Ulasan Google</p>
+          <h2 class="f-sign mt-2 text-5xl leading-none font-extrabold uppercase sm:text-6xl">★ {biz.rating} dari {biz.reviews} ulasan</h2>
+        </div>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {reviews.map((r, i) => (
+          <figure class="lj-review" data-reveal style={`--rd:${i * 0.08}s`}>
+            <p class="text-[var(--marka)]" aria-label="5 bintang">★★★★★</p>
+            <blockquote class="mt-3 text-[15px] leading-relaxed">“{r.text}”</blockquote>
+            <figcaption class="mt-4 flex items-center gap-3 text-sm">
+              <span class="lj-avatar">{r.name.replace('Bu ', '').charAt(0)}</span>
+              <span><b class="block">{r.name}</b><span class="text-[var(--mute)]">{r.when}</span></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mx-auto max-w-3xl px-4 pb-20 sm:px-6 lg:pb-28">
+      <h2 class="f-sign text-4xl font-extrabold uppercase" data-reveal>Yang sering ditanya</h2>
+      <div class="mt-6 grid gap-3">
+        {faq.map((f) => (
+          <details class="lj-faq" data-reveal>
+            <summary>{f.q}<span aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="kontak" class="lj-band relative overflow-hidden py-20 lg:py-24">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
+        <div data-reveal>
+          <p class="lj-eyebrow">Garasi & kontak</p>
+          <h2 class="f-sign mt-2 text-5xl leading-none font-extrabold uppercase sm:text-6xl">Butuh mobil<br />hari ini?</h2>
+          <p class="mt-4 max-w-md text-white/75">Chat jam berapa pun. Admin balas cepat 06.00–22.00, di luar jam itu nomor darurat tetap aktif.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={general} target="_blank" rel="noopener" class="lj-btn"><Icon d={I.wa} class="h-5 w-5" /> Chat WhatsApp</a>
+            <a href="#cek" class="lj-btn lj-btn-ghost">Cek harga dulu</a>
+          </div>
+        </div>
+        <dl class="grid gap-4 sm:grid-cols-2" data-reveal style="--rd:.1s">
+          <div class="lj-info"><Icon d={I.pin} class="h-5 w-5 text-[var(--marka)]" /><dt>Garasi</dt><dd>{biz.base}</dd></div>
+          <div class="lj-info"><Icon d={I.clock} class="h-5 w-5 text-[var(--marka)]" /><dt>Buka</dt><dd>24 jam, setiap hari</dd></div>
+          <div class="lj-info"><Icon d={I.plane} class="h-5 w-5 text-[var(--marka)]" /><dt>Area antar</dt><dd>{biz.area}, Juanda</dd></div>
+          <div class="lj-info"><Icon d={I.wa} class="h-5 w-5 text-[var(--marka)]" /><dt>WhatsApp</dt><dd>{biz.phone}</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto max-w-7xl px-4 py-10 text-xs text-[var(--mute)] sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p>© 2026 {biz.name}. Bisnis fiktif untuk contoh. Foto ilustrasi dari <a href="https://unsplash.com" target="_blank" rel="noopener" class="underline">Unsplash</a>.</p>
+      <p>Website contoh oleh <a href={url('harga')} class="font-bold text-white underline">{BRAND}</a></p>
+    </div>
+  </footer>
+
+  <!-- Mobile dock -->
+  <div class="lj-dock md:hidden">
+    <a href="#armada" class="lj-btn lj-btn-ghost flex-1 justify-center">Armada</a>
+    <a href="#cek" class="lj-btn flex-[1.4] justify-center">Cek harga</a>
+  </div>
+</Base>
+
+<style is:global>
+  @layer theme, base, components, utilities;
+  @layer components {
+    .lj {
+      --aspal: #14161a;
+      --aspal-2: #1d2026;
+      --aspal-3: #2a2e36;
+      --marka: #ffd21f;
+      --mute: #9ca3ae;
+      --line: rgb(255 255 255 / 0.1);
+      --f-sign: 'Big Shoulders Variable', 'Arial Narrow', Impact, sans-serif;
+      background: var(--aspal);
+      color: #f4f4f2;
+      font-family: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    @media (max-width: 767px) { .lj { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
+    html:has(.lj) { scroll-padding-top: 4.5rem; }
+    .lj ::selection { background: var(--marka); color: var(--aspal); }
+    .lj :focus-visible { outline: 3px solid var(--marka); outline-offset: 3px; border-radius: 6px; }
+    .lj h1, .lj h2, .lj h3 { text-wrap: balance; }
+    .f-sign { font-family: var(--f-sign); letter-spacing: 0.01em; }
+
+    .lj-header { background: rgb(20 22 26 / 0.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .lj-plate {
+      display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.5rem; border-radius: 4px;
+      background: #fff; color: #111; border: 2px solid #111; outline: 1.5px solid #fff;
+      font: 800 0.95rem/1 var(--f-sign); letter-spacing: 0.06em;
+    }
+    .lj-plate i { font-style: normal; font-size: 0.65rem; color: #555; }
+    .lj-link { position: relative; color: rgb(255 255 255 / 0.8); transition: color 0.2s; }
+    .lj-link:hover { color: #fff; }
+    .lj-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--marka); transform: scaleX(0); transform-origin: left; transition: transform 0.25s; }
+    .lj-link:hover::after { transform: scaleX(1); }
+
+    .lj-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; border-radius: 10px; padding: 0.85rem 1.3rem;
+      background: var(--marka); color: var(--aspal); font-weight: 800; line-height: 1.1;
+      transition: transform 0.15s, box-shadow 0.2s, background-color 0.2s;
+      box-shadow: 0 8px 24px -10px rgb(255 210 31 / 0.6);
+    }
+    .lj-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgb(255 210 31 / 0.75); }
+    .lj-btn:active { transform: translateY(1px); }
+    .lj-btn-sm { padding: 0.55rem 1rem; font-size: 0.875rem; }
+    .lj-btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.25); }
+    .lj-btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--marka); color: var(--marka); }
+
+    .lj-eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--marka); display: flex; align-items: center; gap: 0.6rem; }
+    .lj-eyebrow::before { content: ''; width: 1.6rem; height: 3px; background: repeating-linear-gradient(90deg, var(--marka) 0 6px, transparent 6px 10px); }
+    .lj-pill { border: 1px solid rgb(255 255 255 / 0.2); background: rgb(0 0 0 / 0.3); backdrop-filter: blur(6px); border-radius: 999px; padding: 0.4rem 0.9rem; }
+
+    /* Hero */
+    .lj-hero { min-height: min(100svh, 960px); }
+    .lj-hero-img { animation: lj-zoom 14s ease-out both; }
+    .lj-hero-shade { background: linear-gradient(180deg, rgb(20 22 26 / 0.55) 0%, rgb(20 22 26 / 0.65) 45%, rgb(20 22 26 / 0.98) 100%); }
+    @media (min-width: 1024px) { .lj-hero-shade { background: linear-gradient(90deg, rgb(20 22 26 / 0.92) 0%, rgb(20 22 26 / 0.55) 55%, rgb(20 22 26 / 0.35) 100%), linear-gradient(0deg, var(--aspal) 0%, transparent 30%); } }
+    .lj-rise { animation: lj-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--rd, 0s); }
+    .lj-road { height: 10px; overflow: hidden; }
+    .lj-road i { display: block; height: 6px; margin-top: 2px; width: 200%; background: repeating-linear-gradient(90deg, var(--marka) 0 48px, transparent 48px 96px); animation: lj-road 2.4s linear infinite; }
+
+    .lj-card { background: rgb(20 22 26 / 0.92); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 18px; padding: 1.4rem; backdrop-filter: blur(14px); box-shadow: 0 30px 60px -30px #000; }
+    @media (min-width: 640px) { .lj-card { padding: 1.75rem; } }
+    .lj-avail { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 700; color: #7ee2a1; }
+    .lj-avail::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 99px; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: lj-pulse 2s infinite; }
+    .lj-field { display: grid; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; color: var(--mute); }
+    .lj-field select, .lj-field input {
+      width: 100%; background: var(--aspal-2); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 10px;
+      padding: 0.7rem 0.8rem; color: #fff; font-size: 0.95rem; font-weight: 600; color-scheme: dark;
+    }
+    .lj-field select:focus, .lj-field input:focus { border-color: var(--marka); outline: none; }
+    .lj-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--aspal-2); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 12px; padding: 4px; gap: 4px; }
+    .lj-seg span { display: block; text-align: center; padding: 0.6rem 0.9rem; border-radius: 9px; font-size: 0.875rem; font-weight: 700; color: var(--mute); cursor: pointer; transition: background-color 0.2s, color 0.2s; white-space: nowrap; }
+    .lj-seg input:checked + span { background: var(--marka); color: var(--aspal); }
+    .lj-seg input:disabled + span { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+    .lj-seg input:focus-visible + span { outline: 2px solid var(--marka); outline-offset: 2px; }
+    .lj-step { display: flex; align-items: center; background: var(--aspal-2); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 10px; }
+    .lj-step button { display: grid; place-items: center; width: 2.6rem; height: 2.75rem; color: #fff; }
+    .lj-step button:hover { color: var(--marka); }
+    .lj .lj-step input { width: 3rem; border: 0; background: none; text-align: center; padding: 0; -moz-appearance: textfield; }
+    .lj-step input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .lj-ticket { position: relative; display: grid; gap: 0.35rem; background: var(--aspal-2); border-radius: 12px; padding: 1rem 1.1rem; }
+    .lj-ticket::before, .lj-ticket::after { content: ''; position: absolute; top: calc(100% - 4.6rem); width: 14px; height: 14px; border-radius: 99px; background: rgb(20 22 26); }
+    .lj-ticket::before { left: -7px; } .lj-ticket::after { right: -7px; }
+    .lj-ticket-total { border-top: 2px dashed rgb(255 255 255 / 0.15); }
+    .lj-ticket [data-total].bump { animation: lj-bump 0.35s ease; }
+
+    .lj-marquee-wrap { overflow: hidden; padding: 0.6rem 0; margin-top: -0.6rem; }
+    .lj-marquee { background: var(--marka); color: var(--aspal); overflow: hidden; padding: 0.8rem 0; transform: rotate(-1.2deg); margin: -0.5rem -1rem 0; }
+    .lj-marquee-track { display: flex; width: max-content; animation: lj-marquee 34s linear infinite; }
+    .lj-chevron { width: 0.8rem; height: 0.8rem; border-right: 4px solid currentColor; border-top: 4px solid currentColor; transform: rotate(45deg); }
+
+    .lj-chip { border: 1px solid rgb(255 255 255 / 0.18); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.875rem; font-weight: 700; color: var(--mute); transition: all 0.2s; }
+    .lj-chip:hover { color: #fff; border-color: rgb(255 255 255 / 0.5); }
+    .lj-chip[aria-pressed='true'] { background: #fff; color: var(--aspal); border-color: #fff; }
+    .lj-seg-dark { min-width: min(100%, 22rem); }
+
+    .lj-unit { background: var(--aspal-2); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform 0.3s, border-color 0.3s, opacity 0.3s; }
+    .lj-unit:hover { transform: translateY(-4px); border-color: rgb(255 210 31 / 0.45); }
+    .lj-unit.is-hidden { display: none; }
+    .lj-unit.is-picked { border-color: var(--marka); box-shadow: 0 0 0 2px var(--marka); }
+    .lj-unit-photo { position: relative; aspect-ratio: 32 / 21; overflow: hidden; background: var(--aspal-3); }
+    .lj-unit-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .lj-unit:hover .lj-unit-photo img { transform: scale(1.06); }
+    .lj-badge { position: absolute; left: 0.8rem; top: 0.8rem; background: var(--marka); color: var(--aspal); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.55rem; border-radius: 6px; }
+    .lj-stock { position: absolute; right: 0.8rem; top: 0.8rem; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(6px); font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 6px; }
+    .lj-prices { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .lj-prices > div { padding: 0.7rem 0.8rem; }
+    .lj-prices > div + div { border-left: 1px solid var(--line); }
+    .lj-prices dt { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute); }
+    .lj-prices dd { margin-top: 0.2rem; font: 800 1.35rem/1.1 var(--f-sign); }
+    .lj-prices small { font-family: 'Plus Jakarta Sans Variable', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--mute); margin-left: 0.15rem; }
+    .lj-prices dd.flash { animation: lj-flash 0.5s ease; }
+
+    .lj-band { background: var(--aspal-2); border-block: 1px solid var(--line); }
+    .lj-service { position: relative; min-height: 22rem; border-radius: 18px; overflow: hidden; display: flex; align-items: flex-end; isolation: isolate; }
+    .lj-service img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .lj-service::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, rgb(10 11 14 / 0.92) 85%); }
+    .lj-service:hover img { transform: scale(1.05); }
+    .lj-service-body { padding: 1.5rem; }
+
+    .lj-doc { background: #f6f3ea; color: #1b1c1f; border-radius: 14px; padding: 1.5rem; position: relative; }
+    .lj-doc::after { content: ''; position: absolute; right: 1.25rem; top: -0.6rem; width: 4.5rem; height: 1.2rem; background: rgb(255 210 31 / 0.85); transform: rotate(3deg); }
+    .lj-doc-head { display: flex; align-items: center; gap: 0.5rem; font: 800 1.6rem/1 var(--f-sign); text-transform: uppercase; }
+    .lj-tick { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
+    .lj-tick > span { flex-shrink: 0; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 6px; border: 2px solid #1b1c1f; margin-top: -1px; }
+    .lj-tick > span svg { opacity: 0; transform: scale(0.4); transition: all 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); transition-delay: var(--td); stroke-width: 3; }
+    .is-in .lj-tick > span { background: var(--marka); }
+    .is-in .lj-tick > span svg { opacity: 1; transform: none; }
+    .lj-term { border-left: 3px solid var(--marka); padding-left: 0.8rem; }
+
+    .lj-steps { display: grid; gap: 2rem; position: relative; }
+    @media (min-width: 768px) { .lj-steps { grid-template-columns: repeat(4, 1fr); } }
+    .lj-steps::before { content: ''; position: absolute; left: 1.6rem; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(180deg, var(--marka) 0 18px, transparent 18px 34px); opacity: 0.5; }
+    @media (min-width: 768px) { .lj-steps::before { left: 0; right: 0; top: 1.6rem; bottom: auto; width: auto; height: 4px; background: repeating-linear-gradient(90deg, var(--marka) 0 18px, transparent 18px 34px); } }
+    .lj-steps li { position: relative; padding-left: 4.5rem; }
+    @media (min-width: 768px) { .lj-steps li { padding-left: 0; } }
+    .lj-step-no { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 3.3rem; height: 3.3rem; border-radius: 12px; background: var(--aspal); border: 2px solid var(--marka); color: var(--marka); font-size: 1.6rem; font-weight: 800; }
+    @media (min-width: 768px) { .lj-step-no { position: relative; } }
+
+    .lj-review { background: var(--aspal-2); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; }
+    .lj-avatar { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 99px; background: var(--marka); color: var(--aspal); font-weight: 800; }
+
+    .lj-faq { background: var(--aspal-2); border: 1px solid var(--line); border-radius: 14px; }
+    .lj-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; font-weight: 700; }
+    .lj-faq summary span { width: 0.75rem; height: 0.75rem; border-right: 2.5px solid var(--marka); border-bottom: 2.5px solid var(--marka); transform: rotate(45deg); transition: transform 0.25s; flex-shrink: 0; }
+    .lj-faq[open] summary span { transform: rotate(-135deg); }
+    .lj-faq p { padding: 0 1.25rem 1.2rem; color: rgb(255 255 255 / 0.75); line-height: 1.6; }
+
+    .lj-info { background: var(--aspal); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; display: grid; gap: 0.4rem; }
+    .lj-info dt { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--mute); }
+    .lj-info dd { font-weight: 700; }
+
+    .lj-dock { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: flex; gap: 0.6rem; padding: 0.7rem 0.9rem calc(0.7rem + env(safe-area-inset-bottom)); background: rgb(20 22 26 / 0.92); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+
+    .js .lj [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--rd, 0s); }
+    .js .lj [data-reveal].is-in { opacity: 1; transform: none; }
+
+    @keyframes lj-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+    @keyframes lj-rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes lj-road { to { transform: translateX(-96px); } }
+    @keyframes lj-marquee { to { transform: translateX(-50%); } }
+    @keyframes lj-pulse { 0% { box-shadow: 0 0 0 0 rgb(126 226 161 / 0.6); } 70% { box-shadow: 0 0 0 8px rgb(126 226 161 / 0); } 100% { box-shadow: 0 0 0 0 rgb(126 226 161 / 0); } }
+    @keyframes lj-bump { 40% { transform: scale(1.08); color: var(--marka); } }
+    @keyframes lj-flash { 0% { color: var(--marka); transform: translateY(-4px); opacity: 0.3; } 100% { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .lj *, .lj *::before, .lj *::after { animation: none !important; transition: none !important; }
+      .js .lj [data-reveal] { opacity: 1; transform: none; }
+    }
+  }
+</style>
+
+<script>
+  import { rupiah, wa } from '../../lib/util';
+  import { biz, units, durations, drop, discountFor } from '../../data/rental';
+
+  const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
+  const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
+  const byId = Object.fromEntries(units.map((u) => [u.id, u]));
+
+  /* ---------- Reveal ---------- */
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  $$('[data-reveal]').forEach((el) => io.observe(el));
+
+  /* ---------- Fleet: duration toggle + class filter ---------- */
+  function paintPrices(dur: string) {
+    const d = durations.find((x) => x.id === dur)!;
+    $$('[data-price]').forEach((dd) => {
+      const base = Number(dd.dataset.base);
+      if (!base) return;
+      const v = Math.round((base * d.days * (1 - d.off)) / 1000) * 1000;
+      dd.innerHTML = `${rupiah(v)}<small>${d.unit}</small>`;
+      dd.classList.remove('flash');
+      void dd.offsetWidth;
+      dd.classList.add('flash');
+    });
+  }
+  $$<HTMLInputElement>('input[name="dur"]').forEach((r) => r.addEventListener('change', () => paintPrices(r.value)));
+
+  $$<HTMLButtonElement>('[data-filter]').forEach((b) =>
+    b.addEventListener('click', () => {
+      $$('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const c = b.dataset.filter;
+      $$('[data-unit]').forEach((card) => card.classList.toggle('is-hidden', c !== 'Semua' && card.dataset.cls !== c));
+    }),
+  );
+
+  /* ---------- Price checker ---------- */
+  const unitSel = $<HTMLSelectElement>('#c-unit');
+  const dateIn = $<HTMLInputElement>('#c-date');
+  const hourSel = $<HTMLSelectElement>('#c-hour');
+  const daysIn = $<HTMLInputElement>('#c-days');
+  const dropSel = $<HTMLSelectElement>('#c-drop');
+  const modes = $$<HTMLInputElement>('input[name="mode"]');
+  const wibToday = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+  dateIn.min = wibToday;
+  if (!dateIn.value || dateIn.value < wibToday) dateIn.value = wibToday;
+  const fmtDate = (d: Date) => d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+  function calc() {
+    const u = byId[unitSel.value];
+    const selfOk = u.self !== null;
+    modes[0].disabled = !selfOk;
+    $('[data-mode-note]').hidden = selfOk;
+    if (!selfOk && modes[0].checked) modes[1].checked = true;
+    const mode = modes.find((m) => m.checked)!.value as 'self' | 'driver';
+    const days = Math.min(60, Math.max(1, Math.round(Number(daysIn.value) || 1)));
+    const per = mode === 'self' ? u.self! : u.driver;
+    const base = per * days;
+    const off = Math.round((base * discountFor(days)) / 1000) * 1000;
+    const dr = drop.find((d) => d.id === dropSel.value)!;
+    const total = base - off + dr.fee;
+    const unitLabel = mode === 'self' ? 'hari' : 'hari (12 jam)';
+
+    $('[data-line-base]').textContent = `${rupiah(per)} × ${days} ${unitLabel}`;
+    $('[data-val-base]').textContent = rupiah(base);
+    $('[data-row-off]').hidden = !off;
+    $('[data-line-off]').textContent = `Hemat ${days >= 30 ? '25' : '10'}% (${days >= 30 ? 'bulanan' : 'mingguan'})`;
+    $('[data-val-off]').textContent = `−${rupiah(off)}`;
+    $('[data-row-drop]').hidden = !dr.fee;
+    $('[data-val-drop]').textContent = rupiah(dr.fee);
+    const tot = $('[data-total]');
+    if (tot.textContent !== rupiah(total)) {
+      tot.textContent = rupiah(total);
+      tot.classList.remove('bump');
+      void tot.offsetWidth;
+      tot.classList.add('bump');
+    }
+
+    let backTxt = '';
+    if (dateIn.value) {
+      const start = new Date(dateIn.value + 'T00:00:00Z');
+      const back = new Date(start.getTime() + days * 86400_000);
+      backTxt = mode === 'self' ? `Ambil ${fmtDate(start)} ${hourSel.value}, kembali ${fmtDate(back)} ${hourSel.value}` : `Mulai ${fmtDate(start)} ${hourSel.value}, ${days} hari pemakaian`;
+    }
+    $('[data-back]').textContent = backTxt;
+    $('[data-avail]').textContent = `${u.stock} unit tersedia`;
+
+    const msg = [
+      `Halo ${biz.name}, saya mau booking:`,
+      `• Unit: ${u.name}`,
+      `• Layanan: ${mode === 'self' ? 'Lepas kunci' : 'Dengan sopir'}`,
+      `• ${backTxt || `${days} hari`}`,
+      `• Serah terima: ${dr.label}`,
+      `• Perkiraan: ${rupiah(total)}`,
+      '',
+      'Apakah unitnya kosong di tanggal itu?',
+    ].join('\n');
+    $<HTMLAnchorElement>('[data-send]').href = wa(msg);
+    $$('[data-unit]').forEach((c) => c.classList.toggle('is-picked', c.dataset.unit === u.id));
+  }
+  [unitSel, dateIn, hourSel, dropSel, ...modes].forEach((el) => el.addEventListener('change', calc));
+  daysIn.addEventListener('input', calc);
+  daysIn.addEventListener('blur', () => {
+    daysIn.value = String(Math.min(60, Math.max(1, Math.round(Number(daysIn.value) || 1))));
+    calc();
+  });
+  $$<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => {
+      daysIn.value = String(Math.min(60, Math.max(1, (Number(daysIn.value) || 1) + Number(b.dataset.step))));
+      calc();
+    }),
+  );
+  $$<HTMLButtonElement>('[data-pick]').forEach((b) =>
+    b.addEventListener('click', () => {
+      unitSel.value = b.dataset.pick!;
+      calc();
+      $('#cek').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(() => unitSel.focus({ preventScroll: true }), 500);
+    }),
+  );
+  calc();
+</script>

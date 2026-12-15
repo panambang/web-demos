@@ -1,0 +1,805 @@
+---
+import '@fontsource-variable/fraunces/standard-italic.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { rupiah, wa, url, BRAND } from '../../lib/util';
+import { photo, srcset } from '../../lib/unsplash';
+import { biz, img, pricelist, bases, attire, colors, gallery, day, reviews, faq } from '../../data/mua';
+
+const general = wa(`Halo ${biz.name}, saya lihat dari website. Mau tanya jadwal & pricelist.`);
+const allPkgs = pricelist.flatMap((t) => t.pkgs);
+const I = {
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  left: 'M15 6l-6 6 6 6',
+  right: 'M9 6l6 6-6 6',
+  x: 'M6 6l12 12M18 6L6 18',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  wa: 'M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.6l-4.5.9zM9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.4-1.9-1-1 .8c-1.2-.5-2.2-1.5-2.7-2.7l.8-1-1-1.9z',
+  minus: 'M5 12h14',
+  plus: 'M12 5v14M5 12h14',
+  pin: 'M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  ig: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
+  spark: 'M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z',
+};
+// Bulbs around the arch mirror (x %, y %). Frame is 4:5, arch radius = half the width.
+const bulbs = [
+  ...Array.from({ length: 9 }, (_, i) => {
+    const a = Math.PI - (i * Math.PI) / 8;
+    return [50 + 50 * Math.cos(a), 40 - 40 * Math.sin(a)];
+  }),
+  ...[52, 66, 80, 94].flatMap((y) => [
+    [0, y],
+    [100, y],
+  ]),
+];
+---
+
+<Base
+  title={`${biz.name} — MUA Pengantin & Sewa Busana ${biz.city}`}
+  description="MUA pengantin hijab & non-hijab di Semarang: pricelist akad, resepsi, lamaran, wisuda. Sewa kebaya & busana adat. Cek tanggal kosong dan booking lewat WhatsApp."
+  bodyClass="lk"
+  themeColor="#3b1d2a"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://images.unsplash.com" />
+  </Fragment>
+  <script is:inline>document.documentElement.classList.add('js');</script>
+
+  <header class="lk-header sticky top-0 z-40">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#" class="flex items-center gap-3" aria-label={`${biz.name}, kembali ke atas`}>
+        <span class="lk-mono f-serif" aria-hidden="true">L</span>
+        <span class="leading-none">
+          <span class="f-serif block text-[1.45rem] font-semibold italic">Laksmi</span>
+          <span class="block text-[10px] font-bold tracking-[.28em] whitespace-nowrap text-[var(--mute)] uppercase">Rias & busana</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex" aria-label="Utama">
+        <a href="#pricelist" class="lk-link">Pricelist</a>
+        <a href="#booking" class="lk-link">Cek tanggal</a>
+        <a href="#busana" class="lk-link">Busana</a>
+        <a href="#portofolio" class="lk-link">Portofolio</a>
+        <a href="#ulasan" class="lk-link">Ulasan</a>
+      </nav>
+      <a href="#booking" class="lk-btn lk-btn-sm whitespace-nowrap">Cek tanggal</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="lk-hero relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:pt-16 lg:pb-28">
+        <div class="lk-rise order-2 lg:order-1">
+          <p class="lk-eyebrow">MUA pengantin & sewa busana · {biz.city}</p>
+          <h1 class="f-serif mt-5 text-[2.9rem] leading-[1.02] font-medium sm:text-6xl lg:text-[4.6rem]">
+            Cantik yang tetap <em class="lk-em">terlihat seperti kamu.</em>
+          </h1>
+          <p class="mt-6 max-w-lg text-[17px] leading-relaxed text-[var(--ink-2)]">
+            Rias pengantin hijab & non-hijab, adat Jawa dan Sunda, plus busana akad sampai resepsi. Pricelist lengkap di sini, tanggal kosong bisa dicek sendiri.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#pricelist" class="lk-btn">Lihat pricelist <Icon d={I.arrow} class="h-4 w-4" /></a>
+            <a href="#booking" class="lk-btn lk-btn-line">Cek tanggal kosong</a>
+          </div>
+          <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-[var(--line)] pt-6">
+            <div><dt class="lk-stat-l">Ulasan</dt><dd class="f-serif text-3xl">★ {biz.rating}</dd><dd class="text-xs text-[var(--mute)]">{biz.reviews} ulasan Google</dd></div>
+            <div><dt class="lk-stat-l">Pengantin</dt><dd class="f-serif text-3xl">640+</dd><dd class="text-xs text-[var(--mute)]">sejak {biz.since}</dd></div>
+            <div><dt class="lk-stat-l">Busana</dt><dd class="f-serif text-3xl">120</dd><dd class="text-xs text-[var(--mute)]">set siap sewa</dd></div>
+          </dl>
+        </div>
+
+        <div class="lk-rise order-1 lg:order-2" style="--rd: .15s">
+          <div class="lk-mirror-wrap">
+            <div class="lk-mirror">
+              <img
+                src={photo(img.hero, 640, 800)}
+                srcset={srcset(img.hero, 1.25, [420, 640, 900])}
+                sizes="(min-width:1024px) 34vw, 80vw"
+                width="640"
+                height="800"
+                fetchpriority="high"
+                decoding="async"
+                alt="Pengantin berhijab dengan kebaya gold dan ronce melati"
+              />
+            </div>
+            {bulbs.map(([x, y], i) => <span class="lk-bulb" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--bd:${(i * 0.23).toFixed(2)}s`} aria-hidden="true"></span>)}
+            <figure class="lk-polaroid" aria-hidden="true">
+              <img src={photo(img.heroAlt, 300, 340)} width="300" height="340" alt="" decoding="async" />
+              <figcaption class="f-serif italic">siger Sunda, akad pagi</figcaption>
+            </figure>
+            <span class="lk-sticker"><Icon d={I.spark} class="h-4 w-4" /> Hijab & non-hijab</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="lk-marquee" aria-hidden="true">
+      <div class="lk-marquee-track">
+        {[0, 1].map(() => (
+          <div class="flex shrink-0 items-center">
+            {['Akad', 'Resepsi', 'Lamaran', 'Wisuda', 'Bridesmaid', 'Ibu pengantin', 'Sewa kebaya', 'Paes & siger'].map((m) => (
+              <span class="f-serif flex items-center px-6 text-2xl whitespace-nowrap italic sm:text-3xl">{m}<span class="ml-12 text-base not-italic text-[var(--gold)]">✦</span></span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Pricelist -->
+    <section id="pricelist" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="lk-eyebrow justify-center">Pricelist 2026</p>
+        <h2 class="f-serif mt-3 text-4xl leading-tight sm:text-5xl">Harga jelas, <em class="lk-em">nggak perlu tanya satu-satu.</em></h2>
+      </div>
+      <div class="mt-10 flex justify-center" data-reveal>
+        <div class="lk-tabs" role="tablist" aria-label="Kategori pricelist">
+          <span class="lk-tab-ind" data-tab-ind aria-hidden="true"></span>
+          {pricelist.map((t, i) => (
+            <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+          ))}
+        </div>
+      </div>
+      {pricelist.map((t, i) => (
+        <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} class="lk-panel mt-10 grid gap-5 md:grid-cols-3">
+          {t.pkgs.map((p, j) => (
+            <article class:list={['lk-pkg', p.hot && 'is-hot']} style={`--i:${j}`}>
+              {p.hot && <span class="lk-hot">Paling dipilih</span>}
+              <h3 class="f-serif text-2xl">{p.name}</h3>
+              <p class="mt-1 text-sm text-[var(--mute)]">{p.note}</p>
+              <p class="f-serif mt-5 text-4xl">{rupiah(p.price)}</p>
+              <ul class="mt-5 grid gap-2.5 text-[15px]">
+                {p.items.map((it) => <li class="flex gap-2.5"><Icon d={I.check} class="mt-0.5 h-4 w-4 shrink-0 text-[var(--rose)]" />{it}</li>)}
+              </ul>
+              {bases.includes(p.id) ? (
+                <button type="button" class="lk-btn lk-btn-line mt-7 w-full justify-center" data-use={p.id}>Hitung dengan paket ini</button>
+              ) : (
+                <a href={wa(`Halo ${biz.name}, saya mau tanya paket ${p.name} (${rupiah(p.price)}).`)} target="_blank" rel="noopener" class="lk-btn lk-btn-line mt-7 w-full justify-center">Tanya paket ini</a>
+              )}
+            </article>
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <!-- Booking: calendar + calculator -->
+    <section id="booking" class="lk-blush py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="max-w-2xl" data-reveal>
+          <p class="lk-eyebrow">Cek tanggal & hitung biaya</p>
+          <h2 class="f-serif mt-3 text-4xl leading-tight sm:text-5xl">Tanggalnya masih kosong? <em class="lk-em">Cek di sini dulu.</em></h2>
+        </div>
+        <div class="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+          <div class="lk-sheet" data-reveal>
+            <div class="flex items-center justify-between gap-3">
+              <button type="button" class="lk-round" data-cal-prev aria-label="Bulan sebelumnya"><Icon d={I.left} class="h-4 w-4" /></button>
+              <p class="f-serif text-2xl" data-cal-title aria-live="polite">—</p>
+              <button type="button" class="lk-round" data-cal-next aria-label="Bulan berikutnya"><Icon d={I.right} class="h-4 w-4" /></button>
+            </div>
+            <div class="lk-cal mt-5" role="grid" aria-label="Kalender ketersediaan">
+              {['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d) => <span class="lk-cal-h" role="columnheader">{d}</span>)}
+              <div class="contents" data-cal-days></div>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[var(--mute)]">
+              <li class="flex items-center gap-2"><span class="lk-dot is-kosong"></span>Tersedia</li>
+              <li class="flex items-center gap-2"><span class="lk-dot is-sisa"></span>Sisa 1 slot</li>
+              <li class="flex items-center gap-2"><span class="lk-dot is-penuh"></span>Penuh</li>
+            </ul>
+            <p class="mt-3 text-xs text-[var(--mute)]">Contoh jadwal. Di website asli, tanggal penuh diisi pemilik lewat Google Sheet.</p>
+          </div>
+
+          <form class="lk-sheet" data-calc novalidate data-reveal style="--rd:.1s">
+            <label class="lk-field">
+              <span>Paket utama</span>
+              <select id="k-base">
+                {bases.map((id) => {
+                  const p = allPkgs.find((x) => x.id === id)!;
+                  return <option value={id} selected={id === 'akad-resepsi'}>{p.name} · {rupiah(p.price)}</option>;
+                })}
+              </select>
+            </label>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="lk-field">
+                <span>Rias ibu</span>
+                <div class="lk-step" data-stepper="ibu"><button type="button" data-d="-1" aria-label="Kurangi rias ibu"><Icon d={I.minus} class="h-4 w-4" /></button><output>0</output><button type="button" data-d="1" aria-label="Tambah rias ibu"><Icon d={I.plus} class="h-4 w-4" /></button></div>
+              </div>
+              <div class="lk-field">
+                <span>Among tamu</span>
+                <div class="lk-step" data-stepper="among"><button type="button" data-d="-1" aria-label="Kurangi among tamu"><Icon d={I.minus} class="h-4 w-4" /></button><output>0</output><button type="button" data-d="1" aria-label="Tambah among tamu"><Icon d={I.plus} class="h-4 w-4" /></button></div>
+              </div>
+            </div>
+            <label class="lk-field mt-4">
+              <span>Sewa busana</span>
+              <select id="k-attire">
+                <option value="">Tanpa sewa busana</option>
+                {attire.map((a) => <option value={a.id}>{a.name} · {rupiah(a.price)}</option>)}
+              </select>
+              <em class="text-xs font-medium not-italic text-[var(--rose)]" data-attire-note hidden>Busana sudah termasuk di paket lengkap.</em>
+            </label>
+            <fieldset class="mt-4">
+              <legend class="lk-field-l">Lokasi acara</legend>
+              <div class="lk-seg mt-1.5">
+                <label><input type="radio" name="loc" value="in" checked class="sr-only" /><span>Semarang & sekitar</span></label>
+                <label><input type="radio" name="loc" value="out" class="sr-only" /><span>Luar kota (+Rp300 rb)</span></label>
+              </div>
+            </fieldset>
+            <div class="lk-receipt mt-6" aria-live="polite">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="text-sm text-[var(--mute)]">Tanggal</span>
+                <span class="font-semibold" data-sum-date>Pilih di kalender</span>
+              </div>
+              <div class="mt-2 grid gap-1 text-sm" data-sum-lines></div>
+              <div class="mt-4 flex items-end justify-between gap-3 border-t border-dashed border-[var(--line)] pt-4">
+                <span class="text-sm text-[var(--mute)]">Total</span>
+                <span class="f-serif text-[clamp(1.7rem,8vw,2.25rem)]" data-sum-total>—</span>
+              </div>
+              <p class="mt-1 text-right text-sm text-[var(--mute)]">DP 30% untuk kunci tanggal: <b class="text-[var(--ink)]" data-sum-dp>—</b></p>
+            </div>
+            <a href={general} target="_blank" rel="noopener" class="lk-btn mt-5 w-full justify-center" data-send><Icon d={I.wa} class="h-5 w-5" /> Booking lewat WhatsApp</a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attire -->
+    <section id="busana" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-xl" data-reveal>
+          <p class="lk-eyebrow">Katalog busana</p>
+          <h2 class="f-serif mt-3 text-4xl leading-tight sm:text-5xl">Pilih warnanya, <em class="lk-em">cocokkan dengan tema.</em></h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter warna" data-reveal>
+          <button type="button" class="lk-swatch" aria-pressed="true" data-color="semua"><span style="background:conic-gradient(#f7f3ec 0 20%,#d7b98a 0 40%,#e7a3a6 0 60%,#e9b632 0 80%,#26325c 0)"></span>Semua</button>
+          {colors.map((c) => <button type="button" class="lk-swatch" aria-pressed="false" data-color={c.id}><span style={`background:${c.hex}`}></span>{c.label}</button>)}
+        </div>
+      </div>
+      <div class="lk-attire mt-10" data-attire-grid>
+        {attire.map((a, i) => (
+          <article class="lk-dress" data-dress={a.color} data-reveal style={`--rd:${(i % 4) * 0.07}s`}>
+            <div class="lk-dress-photo">
+              <img src={photo(a.photo, 480, 600)} srcset={srcset(a.photo, 1.25, [320, 480, 720])} sizes="(min-width:1024px) 23vw, (min-width:640px) 31vw, 46vw" width="480" height="600" loading="lazy" decoding="async" alt={a.name} />
+              <span class="lk-dress-dot" style={`background:${colors.find((c) => c.id === a.color)!.hex}`} aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-3 font-semibold leading-snug">{a.name}</h3>
+            <p class="mt-0.5 text-sm text-[var(--mute)]">Ukuran {a.sizes}</p>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <p class="f-serif text-xl">{rupiah(a.price)}</p>
+              <button type="button" class="lk-mini" data-pick-attire={a.id}>Pilih</button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-4 text-sm text-[var(--mute)]" data-attire-empty hidden>Belum ada busana warna ini. Tanya stok terbaru lewat WhatsApp.</p>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portofolio" class="lk-plum py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div class="max-w-xl">
+            <p class="lk-eyebrow lk-eyebrow-light">Portofolio</p>
+            <h2 class="f-serif mt-3 text-4xl leading-tight sm:text-5xl">Hasil rias, <em class="text-[var(--gold-l)]">tanpa filter berlebihan.</em></h2>
+          </div>
+          <a href={general} target="_blank" rel="noopener" class="flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white"><Icon d={I.ig} class="h-5 w-5" /> {biz.instagram}</a>
+        </div>
+        <div class="lk-masonry mt-10">
+          {gallery.map((g, i) => (
+            <button type="button" class:list={['lk-shot', g.tall && 'is-tall']} data-shot={i} data-reveal style={`--rd:${(i % 3) * 0.07}s`} aria-label={`Perbesar foto: ${g.alt}`}>
+              <img src={photo(g.id, 600, g.tall ? 800 : 600)} srcset={srcset(g.id, g.tall ? 4 / 3 : 1, [400, 600, 900])} sizes="(min-width:1024px) 30vw, 46vw" width="600" height={g.tall ? 800 : 600} loading="lazy" decoding="async" alt={g.alt} />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Day of -->
+    <section class="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-28">
+      <div class="lk-arch-photo" data-reveal>
+        <img src={photo(img.process, 720, 900)} srcset={srcset(img.process, 1.25, [420, 720, 1000])} sizes="(min-width:1024px) 40vw, 92vw" width="720" height="900" loading="lazy" decoding="async" alt="Pengantin sedang dirias sebelum akad" />
+      </div>
+      <div>
+        <div data-reveal>
+          <p class="lk-eyebrow">Hari H</p>
+          <h2 class="f-serif mt-3 text-4xl leading-tight sm:text-5xl">Akad jam 07.30? <em class="lk-em">Ini jadwal kami.</em></h2>
+          <p class="mt-4 max-w-md text-[var(--ink-2)]">Tim datang 4 jam sebelum akad. Semua sudah rapi sebelum tamu datang, jadi kamu bisa sarapan dulu.</p>
+        </div>
+        <ol class="lk-time mt-8">
+          {day.map((s, i) => (
+            <li data-reveal style={`--rd:${i * 0.08}s`}><span class="f-serif">{s.t}</span><p>{s.d}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="ulasan" class="lk-blush py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <p class="lk-eyebrow justify-center">Kata pengantin</p>
+          <h2 class="f-serif mt-3 text-4xl sm:text-5xl">★ {biz.rating} <em class="lk-em">dari {biz.reviews} ulasan Google</em></h2>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {reviews.map((r, i) => (
+            <figure class="lk-quote" data-reveal style={`--rd:${i * 0.08}s`}>
+              <span class="f-serif lk-quote-mark" aria-hidden="true">“</span>
+              <blockquote class="f-serif text-xl leading-snug">{r.text}</blockquote>
+              <figcaption class="mt-5 text-sm"><b>{r.name}</b><span class="block text-[var(--mute)]">{r.when}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + contact -->
+    <section id="kontak" class="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
+      <div data-reveal>
+        <h2 class="f-serif text-4xl">Yang sering ditanya</h2>
+        <div class="mt-6 grid">
+          {faq.map((f) => (
+            <details class="lk-faq">
+              <summary>{f.q}<span aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div class="lk-contact" data-reveal style="--rd:.1s">
+        <h2 class="f-serif text-4xl leading-tight">Mau konsultasi dulu? <em class="text-[var(--gold-l)]">Gratis.</em></h2>
+        <p class="mt-4 text-white/75">Kirim tanggal, lokasi dan foto inspirasi. Kami balas dengan saran look dan perkiraan biaya.</p>
+        <ul class="mt-6 grid gap-3 text-sm">
+          <li class="flex gap-3"><Icon d={I.pin} class="h-5 w-5 shrink-0 text-[var(--gold-l)]" />Studio: {biz.studio} (dengan janji)</li>
+          <li class="flex gap-3"><Icon d={I.clock} class="h-5 w-5 shrink-0 text-[var(--gold-l)]" />Konsultasi Senin–Sabtu, 09.00–18.00</li>
+          <li class="flex gap-3"><Icon d={I.wa} class="h-5 w-5 shrink-0 text-[var(--gold-l)]" />{biz.phone} · {biz.area}</li>
+        </ul>
+        <a href={general} target="_blank" rel="noopener" class="lk-btn lk-btn-gold mt-8"><Icon d={I.wa} class="h-5 w-5" /> Chat WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--line)]">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-8 text-xs text-[var(--mute)] sm:px-6">
+      <p>© 2026 {biz.name}. Bisnis fiktif untuk contoh. Foto dari <a href="https://unsplash.com" target="_blank" rel="noopener" class="underline">Unsplash</a>, bukan klien bisnis ini.</p>
+      <p>Website contoh oleh <a href={url('harga')} class="font-bold text-[var(--ink)] underline">{BRAND}</a></p>
+    </div>
+  </footer>
+
+  <div class="lk-dock md:hidden">
+    <a href="#pricelist" class="lk-btn lk-btn-line flex-1 justify-center">Pricelist</a>
+    <a href="#booking" class="lk-btn flex-[1.4] justify-center">Cek tanggal</a>
+  </div>
+
+  <dialog class="lk-lightbox" data-lightbox aria-label="Foto portofolio">
+    <img data-lb-img alt="" />
+    <button type="button" class="lk-lb-btn lk-lb-x" data-lb-close aria-label="Tutup"><Icon d={I.x} class="h-5 w-5" /></button>
+    <button type="button" class="lk-lb-btn lk-lb-prev" data-lb-step="-1" aria-label="Foto sebelumnya"><Icon d={I.left} class="h-5 w-5" /></button>
+    <button type="button" class="lk-lb-btn lk-lb-next" data-lb-step="1" aria-label="Foto berikutnya"><Icon d={I.right} class="h-5 w-5" /></button>
+    <p class="lk-lb-cap" data-lb-cap></p>
+  </dialog>
+</Base>
+
+<style is:global>
+  @layer theme, base, components, utilities;
+  @layer components {
+    .lk {
+      --cream: #fbf6f1;
+      --blush: #f4e3dc;
+      --rose: #b25b57;
+      --plum: #3b1d2a;
+      --gold: #b4894a;
+      --gold-l: #e5c48f;
+      --ink: #2b1720;
+      --ink-2: #5d4850;
+      --mute: #86717a;
+      --line: rgb(59 29 42 / 0.14);
+      --f-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    @media (max-width: 767px) { .lk { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
+    html:has(.lk) { scroll-padding-top: 4.75rem; }
+    .lk ::selection { background: var(--blush); color: var(--plum); }
+    .lk :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
+    .lk h1, .lk h2, .lk h3 { text-wrap: balance; }
+    .f-serif { font-family: var(--f-serif); font-optical-sizing: auto; letter-spacing: -0.01em; }
+    .lk-em { font-style: italic; color: var(--rose); font-weight: 400; }
+
+    .lk-header { background: rgb(251 246 241 / 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .lk-mono { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 999px; border: 1.5px solid var(--gold); color: var(--plum); font-size: 1.5rem; font-style: italic; box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 4px rgb(180 137 74 / 0.4); }
+    .lk-link { position: relative; color: var(--ink-2); }
+    .lk-link::after { content: ''; position: absolute; left: 50%; right: 50%; bottom: -6px; height: 1.5px; background: var(--rose); transition: left 0.25s, right 0.25s; }
+    .lk-link:hover { color: var(--ink); }
+    .lk-link:hover::after { left: 0; right: 0; }
+
+    .lk-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; border-radius: 999px; padding: 0.9rem 1.5rem;
+      background: var(--plum); color: #fff; font-weight: 700; line-height: 1.1; transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+    .lk-btn:hover { transform: translateY(-2px); background: #522a3b; box-shadow: 0 14px 30px -14px rgb(59 29 42 / 0.6); }
+    .lk-btn-sm { padding: 0.6rem 1.1rem; font-size: 0.875rem; }
+    .lk-btn-line { background: transparent; color: var(--plum); box-shadow: inset 0 0 0 1.5px var(--plum); }
+    .lk-btn-line:hover { background: var(--plum); color: #fff; }
+    .lk-btn-gold { background: var(--gold-l); color: var(--plum); }
+    .lk-btn-gold:hover { background: #f0d3a5; }
+    .lk-eyebrow { display: flex; align-items: center; gap: 0.7rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--rose); }
+    .lk-eyebrow::before { content: ''; width: 1.8rem; height: 1px; background: currentColor; }
+    .lk-eyebrow.justify-center::after { content: ''; width: 1.8rem; height: 1px; background: currentColor; }
+    .lk-eyebrow-light { color: var(--gold-l); }
+    .lk-stat-l { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); }
+
+    /* Hero */
+    .lk-hero { background: radial-gradient(60rem 30rem at 85% 10%, var(--blush), transparent 65%), var(--cream); }
+    .lk-rise { animation: lk-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--rd, 0s); }
+    .lk-mirror-wrap { position: relative; width: min(100%, 25rem); margin-inline: auto; aspect-ratio: 4 / 5; }
+    @media (min-width: 1024px) { .lk-mirror-wrap { width: min(100%, 27rem); } }
+    .lk-mirror { position: absolute; inset: 0; border-radius: 999px 999px 1.5rem 1.5rem; overflow: hidden; border: 12px solid #f1e2d6; box-shadow: 0 0 0 1px rgb(180 137 74 / 0.5), 0 40px 80px -40px rgb(59 29 42 / 0.55); background: var(--blush); }
+    .lk-mirror img { width: 100%; height: 100%; object-fit: cover; animation: lk-zoom 12s ease-out both; }
+    .lk-bulb { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 99px; background: #fff6df; box-shadow: 0 0 0 2px #e8cfa6, 0 0 14px 4px rgb(255 226 160 / 0.85); animation: lk-twinkle 3.2s ease-in-out infinite; animation-delay: var(--bd); }
+    .lk-polaroid { position: absolute; left: -1.5rem; bottom: -1.75rem; width: 38%; background: #fff; padding: 0.5rem 0.5rem 0.4rem; border-radius: 4px; box-shadow: 0 20px 40px -20px rgb(59 29 42 / 0.5); transform: rotate(-6deg); animation: lk-drop 1s cubic-bezier(0.3, 1.4, 0.5, 1) 0.8s both; }
+    .lk-polaroid img { aspect-ratio: 300 / 340; width: 100%; object-fit: cover; }
+    .lk-polaroid figcaption { font-size: 0.8rem; text-align: center; margin-top: 0.3rem; color: var(--ink-2); }
+    @media (max-width: 639px) { .lk-polaroid { left: -0.4rem; } }
+    .lk-sticker { position: absolute; right: -0.5rem; top: 42%; display: inline-flex; align-items: center; gap: 0.4rem; background: var(--plum); color: var(--gold-l); font-size: 0.78rem; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 999px; transform: rotate(5deg); box-shadow: 0 12px 24px -12px rgb(59 29 42 / 0.7); animation: lk-drop 1s cubic-bezier(0.3, 1.4, 0.5, 1) 1.1s both; }
+
+    .lk-marquee { border-block: 1px solid var(--line); background: #fff; overflow: hidden; padding: 1rem 0; color: var(--plum); }
+    .lk-marquee-track { display: flex; width: max-content; animation: lk-marquee 40s linear infinite; }
+
+    /* Tabs + packages */
+    .lk-tabs { position: relative; display: inline-flex; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .lk-tabs button { position: relative; z-index: 1; padding: 0.65rem 1.25rem; border-radius: 999px; font-size: 0.9rem; font-weight: 700; color: var(--ink-2); white-space: nowrap; transition: color 0.25s; }
+    .lk-tabs button[aria-selected='true'] { color: #fff; }
+    .lk-tab-ind { position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: 999px; background: var(--plum); transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.4s cubic-bezier(0.3, 1.2, 0.4, 1); }
+    .lk-pkg { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 1.75rem; padding: 2rem 1.75rem 1.75rem; transition: transform 0.3s, box-shadow 0.3s; }
+    .lk-pkg > button, .lk-pkg > a { margin-top: auto; }
+    .lk-pkg ul { margin-bottom: 1.75rem; }
+    .lk-pkg:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgb(59 29 42 / 0.45); }
+    .lk-pkg.is-hot { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .lk-pkg.is-hot .text-\[var\(--mute\)\] { color: rgb(255 255 255 / 0.65); }
+    .lk-pkg.is-hot svg { color: var(--gold-l); }
+    .lk-pkg.is-hot .lk-btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6); }
+    .lk-pkg.is-hot .lk-btn-line:hover { background: var(--gold-l); color: var(--plum); box-shadow: none; }
+    .lk-hot { position: absolute; top: -0.8rem; left: 1.75rem; background: var(--gold-l); color: var(--plum); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: 999px; }
+    .lk-panel.is-anim .lk-pkg { animation: lk-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 0.08s); }
+
+    /* Booking */
+    .lk-blush { background: var(--blush); }
+    .lk-sheet { min-width: 0; background: #fff; border-radius: 1.75rem; padding: 1.5rem; box-shadow: 0 30px 60px -40px rgb(59 29 42 / 0.5); }
+    @media (min-width: 640px) { .lk-sheet { padding: 2rem; } }
+    .lk-round { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid var(--line); transition: background-color 0.2s; }
+    .lk-round:hover:not(:disabled) { background: var(--blush); }
+    .lk-round:disabled { opacity: 0.3; }
+    .lk-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.35rem; text-align: center; }
+    .lk-cal-h { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); padding-bottom: 0.4rem; }
+    .lk-day { position: relative; aspect-ratio: 1; border-radius: 0.9rem; font-weight: 600; font-size: 0.95rem; transition: background-color 0.2s, transform 0.2s, color 0.2s; }
+    .lk-day::after { content: ''; position: absolute; left: 50%; bottom: 18%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 99px; }
+    .lk-day.is-kosong::after { background: #5aa36f; }
+    .lk-day.is-sisa::after { background: var(--gold); }
+    .lk-day.is-penuh { color: rgb(43 23 32 / 0.3); text-decoration: line-through; }
+    .lk-day.is-penuh::after { background: var(--rose); opacity: 0.5; }
+    .lk-day.is-past { color: rgb(43 23 32 / 0.2); }
+    .lk-day:not(:disabled):hover { background: var(--blush); transform: scale(1.06); }
+    .lk-day.is-picked { background: var(--plum) !important; color: #fff; transform: scale(1.06); }
+    .lk-day.is-today { box-shadow: inset 0 0 0 1.5px var(--gold); }
+    .lk-dot { width: 8px; height: 8px; border-radius: 99px; }
+    .lk-dot.is-kosong { background: #5aa36f; } .lk-dot.is-sisa { background: var(--gold); } .lk-dot.is-penuh { background: var(--rose); opacity: 0.5; }
+    .lk-field { display: grid; gap: 0.4rem; }
+    .lk-field > span, .lk-field-l { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: var(--mute); }
+    .lk-field select { width: 100%; border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.8rem 0.9rem; background: var(--cream); font-weight: 600; color: var(--ink); }
+    .lk-field select:focus { border-color: var(--rose); outline: none; }
+    .lk-field select:disabled { opacity: 0.5; }
+    .lk-step { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--cream); }
+    .lk-step button { display: grid; place-items: center; width: 2.75rem; height: 2.9rem; color: var(--plum); }
+    .lk-step button:hover { color: var(--rose); }
+    .lk-step output { font-weight: 800; font-size: 1.05rem; }
+    .lk-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 0.9rem; background: var(--cream); border: 1px solid var(--line); }
+    .lk-seg span { display: block; text-align: center; padding: 0.6rem 0.5rem; border-radius: 0.7rem; font-size: 0.82rem; font-weight: 700; color: var(--ink-2); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+    .lk-seg input:checked + span { background: var(--plum); color: #fff; }
+    .lk-seg input:focus-visible + span { outline: 2px solid var(--rose); outline-offset: 2px; }
+    .lk-receipt { background: var(--cream); border-radius: 1.1rem; padding: 1.1rem 1.2rem; }
+    .lk-receipt [data-sum-total].bump { animation: lk-bump 0.4s ease; }
+
+    /* Attire */
+    .lk-swatch { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 0.85rem; font-weight: 700; color: var(--ink-2); transition: all 0.2s; }
+    .lk-swatch span { width: 1.6rem; height: 1.6rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); }
+    .lk-swatch:hover { border-color: var(--plum); }
+    .lk-swatch[aria-pressed='true'] { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .lk-attire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+    @media (min-width: 640px) { .lk-attire { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.25rem; } }
+    @media (min-width: 1024px) { .lk-attire { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .lk-dress.is-hidden { display: none; }
+    .lk-dress.pop { animation: lk-pop 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+    .lk-dress-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; background: var(--blush); }
+    .lk-dress-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .lk-dress:hover .lk-dress-photo img { transform: scale(1.06); }
+    .lk-dress-dot { position: absolute; right: 0.8rem; bottom: 0.8rem; width: 1.4rem; height: 1.4rem; border-radius: 99px; border: 3px solid #fff; box-shadow: 0 4px 10px rgb(0 0 0 / 0.2); }
+    .lk-mini { border: 1px solid var(--plum); color: var(--plum); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 700; transition: all 0.2s; }
+    .lk-mini:hover, .lk-mini.is-on { background: var(--plum); color: #fff; }
+
+    /* Portfolio */
+    .lk-plum { background: var(--plum); color: #fff; }
+    .lk-masonry { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; grid-auto-flow: dense; gap: 0.75rem; }
+    @media (min-width: 640px) { .lk-masonry { grid-auto-rows: 15rem; } }
+    @media (min-width: 1024px) { .lk-masonry { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 17rem; gap: 1.25rem; } }
+    .lk-shot { display: block; border-radius: 1.1rem; overflow: hidden; position: relative; }
+    .lk-shot.is-tall { grid-row: span 2; }
+    .lk-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s; }
+    .lk-shot:hover img { transform: scale(1.05); filter: brightness(1.05); }
+    .lk-shot::after { content: '+'; position: absolute; right: 0.8rem; bottom: 0.6rem; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 99px; background: rgb(255 255 255 / 0.9); color: var(--plum); font-size: 1.4rem; opacity: 0; transform: scale(0.6); transition: all 0.3s; }
+    .lk-shot:hover::after, .lk-shot:focus-visible::after { opacity: 1; transform: none; }
+    .lk-lightbox { max-width: min(92vw, 56rem); max-height: 92vh; padding: 0; border: 0; border-radius: 1.25rem; background: #120a0e; overflow: visible; }
+    .lk-lightbox::backdrop { background: rgb(18 10 14 / 0.88); backdrop-filter: blur(4px); }
+    .lk-lightbox[open] { animation: lk-pop 0.35s cubic-bezier(0.3, 1.2, 0.5, 1); }
+    .lk-lightbox img { display: block; max-width: min(92vw, 56rem); max-height: 82vh; border-radius: 1.25rem; object-fit: contain; }
+    .lk-lb-btn { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; background: #fff; color: var(--plum); box-shadow: 0 8px 20px rgb(0 0 0 / 0.3); }
+    .lk-lb-x { top: -1rem; right: -0.6rem; }
+    .lk-lb-prev { left: -1.1rem; top: 50%; translate: 0 -50%; }
+    .lk-lb-next { right: -1.1rem; top: 50%; translate: 0 -50%; }
+    @media (max-width: 639px) { .lk-lb-prev { left: 0.5rem; } .lk-lb-next { right: 0.5rem; } .lk-lb-x { right: 0.5rem; top: 0.5rem; } }
+    .lk-lb-cap { position: absolute; left: 0; right: 0; bottom: -2.2rem; text-align: center; color: rgb(255 255 255 / 0.8); font-size: 0.85rem; }
+
+    /* Day of */
+    .lk-arch-photo { border-radius: 999px 999px 2rem 2rem; overflow: hidden; aspect-ratio: 4 / 5; max-width: 30rem; box-shadow: 0 40px 80px -50px rgb(59 29 42 / 0.6); }
+    .lk-arch-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .lk-time { position: relative; display: grid; gap: 1.1rem; padding-left: 1.5rem; }
+    .lk-time::before { content: ''; position: absolute; left: 0.3rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: linear-gradient(var(--gold), var(--rose)); }
+    .lk-time li { position: relative; display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; }
+    .lk-time li::before { content: ''; position: absolute; left: -1.5rem; top: 0.55rem; width: 0.7rem; height: 0.7rem; border-radius: 99px; background: var(--cream); border: 2px solid var(--gold); }
+    .lk-time span { font-size: 1.5rem; color: var(--plum); }
+    .lk-time p { color: var(--ink-2); }
+
+    /* Reviews, FAQ, contact */
+    .lk-quote { position: relative; background: #fff; border-radius: 1.75rem; padding: 2.25rem 1.75rem 1.75rem; }
+    .lk-quote-mark { position: absolute; top: -0.4rem; left: 1.4rem; font-size: 5rem; line-height: 1; color: var(--gold-l); }
+    .lk-faq { border-bottom: 1px solid var(--line); }
+    .lk-faq summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-weight: 700; font-size: 1.05rem; }
+    .lk-faq summary span { position: relative; flex-shrink: 0; width: 1rem; height: 1rem; margin-top: 0.3rem; }
+    .lk-faq summary span::before, .lk-faq summary span::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--rose); transition: transform 0.3s; }
+    .lk-faq summary span::after { transform: rotate(90deg); }
+    .lk-faq[open] summary span::after { transform: rotate(0); }
+    .lk-faq p { padding-bottom: 1.2rem; color: var(--ink-2); line-height: 1.65; }
+    .lk-contact { background: var(--plum); color: #fff; border-radius: 2rem; padding: 2.25rem; background-image: radial-gradient(28rem 16rem at 100% 0%, rgb(229 196 143 / 0.18), transparent 70%); }
+    @media (min-width: 640px) { .lk-contact { padding: 3rem; } }
+
+    .lk-dock { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: flex; gap: 0.6rem; padding: 0.7rem 0.9rem calc(0.7rem + env(safe-area-inset-bottom)); background: rgb(251 246 241 / 0.94); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+
+    .js .lk [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--rd, 0s); }
+    .js .lk [data-reveal].is-in { opacity: 1; transform: none; }
+
+    @keyframes lk-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @keyframes lk-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+    @keyframes lk-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; box-shadow: 0 0 0 2px #e8cfa6, 0 0 6px 1px rgb(255 226 160 / 0.5); } }
+    @keyframes lk-drop { from { opacity: 0; transform: translateY(-30px) rotate(0deg); } }
+    @keyframes lk-marquee { to { transform: translateX(-50%); } }
+    @keyframes lk-bump { 40% { transform: scale(1.08); color: var(--rose); } }
+    @keyframes lk-pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .lk *, .lk *::before, .lk *::after { animation: none !important; transition: none !important; }
+      .js .lk [data-reveal] { opacity: 1; transform: none; }
+    }
+  }
+</style>
+
+<script>
+  import { rupiah, wa } from '../../lib/util';
+  import { photo } from '../../lib/unsplash';
+  import { biz, pricelist, attire, gallery, extras, slotsFor } from '../../data/mua';
+
+  const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
+  const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pkgs = Object.fromEntries(pricelist.flatMap((t) => t.pkgs).map((p) => [p.id, p]));
+  const dresses = Object.fromEntries(attire.map((a) => [a.id, a]));
+
+  /* ---------- Reveal ---------- */
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  $$('[data-reveal]').forEach((el) => io.observe(el));
+
+  /* ---------- Pricelist tabs ---------- */
+  const tabs = $$<HTMLButtonElement>('[role="tab"]');
+  const panels = $$('[role="tabpanel"]');
+  const ind = $('[data-tab-ind]');
+  let cur = 0;
+  const moveInd = () => {
+    ind.style.width = `${tabs[cur].offsetWidth}px`;
+    ind.style.transform = `translateX(${tabs[cur].offsetLeft}px)`;
+  };
+  function selectTab(i: number, focus = false) {
+    cur = i;
+    tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(j === i));
+      t.tabIndex = j === i ? 0 : -1;
+    });
+    panels.forEach((p, j) => {
+      p.hidden = j !== i;
+      if (j === i) {
+        p.classList.remove('is-anim');
+        void p.offsetWidth;
+        p.classList.add('is-anim');
+      }
+    });
+    moveInd();
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(i));
+    t.addEventListener('keydown', (e) => {
+      const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) {
+        e.preventDefault();
+        selectTab((i + n + tabs.length) % tabs.length, true);
+      }
+    });
+  });
+  moveInd();
+  addEventListener('resize', moveInd);
+  document.fonts?.ready.then(moveInd);
+
+  /* ---------- Calendar ---------- */
+  const wibToday = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+  const [ty, tm] = wibToday.split('-').map(Number);
+  let view = { y: ty, m: tm - 1 };
+  let picked = '';
+  const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const iso = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const label = (s: string) => new Date(s + 'T00:00:00Z').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const stLabel = { kosong: 'tersedia', sisa: 'sisa 1 slot', penuh: 'penuh' };
+
+  function renderCal() {
+    const box = $('[data-cal-days]');
+    $('[data-cal-title]').textContent = `${months[view.m]} ${view.y}`;
+    const first = new Date(Date.UTC(view.y, view.m, 1)).getUTCDay();
+    const lead = (first + 6) % 7;
+    const days = new Date(Date.UTC(view.y, view.m + 1, 0)).getUTCDate();
+    let html = '';
+    for (let i = 0; i < lead; i++) html += '<span></span>';
+    for (let d = 1; d <= days; d++) {
+      const s = iso(view.y, view.m, d);
+      const past = s < wibToday;
+      const st = slotsFor(s);
+      const dis = past || st === 'penuh';
+      const cls = ['lk-day', past ? 'is-past' : `is-${st}`, s === wibToday && 'is-today', s === picked && 'is-picked'].filter(Boolean).join(' ');
+      html += `<button type="button" class="${cls}" data-date="${s}" ${dis ? 'disabled' : ''} aria-label="${label(s)}, ${past ? 'sudah lewat' : stLabel[st]}" aria-pressed="${s === picked}">${d}</button>`;
+    }
+    box.innerHTML = html;
+    const prev = $<HTMLButtonElement>('[data-cal-prev]');
+    prev.disabled = view.y === ty && view.m === tm - 1;
+    const maxAhead = (view.y - ty) * 12 + view.m - (tm - 1);
+    $<HTMLButtonElement>('[data-cal-next]').disabled = maxAhead >= 12;
+  }
+  $('[data-cal-days]').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-date]');
+    if (!b || b.disabled) return;
+    picked = b.dataset.date!;
+    renderCal();
+    calc();
+  });
+  $('[data-cal-prev]').addEventListener('click', () => {
+    view = view.m === 0 ? { y: view.y - 1, m: 11 } : { y: view.y, m: view.m - 1 };
+    renderCal();
+  });
+  $('[data-cal-next]').addEventListener('click', () => {
+    view = view.m === 11 ? { y: view.y + 1, m: 0 } : { y: view.y, m: view.m + 1 };
+    renderCal();
+  });
+  renderCal();
+
+  /* ---------- Calculator ---------- */
+  const baseSel = $<HTMLSelectElement>('#k-base');
+  const attSel = $<HTMLSelectElement>('#k-attire');
+  const counts: Record<string, number> = { ibu: 0, among: 0 };
+  const maxes: Record<string, number> = { ibu: 4, among: 10 };
+  $$('[data-stepper]').forEach((st) => {
+    const key = st.dataset.stepper!;
+    $$<HTMLButtonElement>('[data-d]', st).forEach((b) =>
+      b.addEventListener('click', () => {
+        counts[key] = Math.min(maxes[key], Math.max(0, counts[key] + Number(b.dataset.d)));
+        $('output', st).textContent = String(counts[key]);
+        calc();
+      }),
+    );
+  });
+
+  function calc() {
+    const p = pkgs[baseSel.value];
+    const full = p.id === 'lengkap';
+    attSel.disabled = full;
+    $('[data-attire-note]').hidden = !full;
+    const a = !full && attSel.value ? dresses[attSel.value] : null;
+    const out = $$<HTMLInputElement>('input[name="loc"]').find((r) => r.checked)!.value === 'out';
+    const lines: [string, number][] = [[p.name, p.price]];
+    if (counts.ibu) lines.push([`Rias ibu × ${counts.ibu}`, counts.ibu * extras.ibu]);
+    if (counts.among) lines.push([`Among tamu × ${counts.among}`, counts.among * extras.among]);
+    if (a) lines.push([`Busana: ${a.name}`, a.price]);
+    if (out) lines.push(['Transport luar kota', extras.outOfTown]);
+    const total = lines.reduce((s, [, v]) => s + v, 0);
+    $('[data-sum-lines]').innerHTML = lines.map(([k, v]) => `<div class="flex justify-between gap-3"><span>${k}</span><span>${rupiah(v)}</span></div>`).join('');
+    const tot = $('[data-sum-total]');
+    if (tot.textContent !== rupiah(total)) {
+      tot.textContent = rupiah(total);
+      tot.classList.remove('bump');
+      void tot.offsetWidth;
+      tot.classList.add('bump');
+    }
+    $('[data-sum-dp]').textContent = rupiah(Math.round((total * extras.dpRate) / 1000) * 1000);
+    $('[data-sum-date]').textContent = picked ? label(picked) : 'Pilih di kalender';
+    const msg = [
+      `Halo ${biz.name}, saya mau booking rias:`,
+      `• Tanggal: ${picked ? label(picked) : '(belum pilih)'}`,
+      ...lines.map(([k]) => `• ${k}`),
+      `• Lokasi: ${out ? 'luar kota' : 'Semarang & sekitar'}`,
+      `• Perkiraan total: ${rupiah(total)}`,
+      '',
+      'Apakah tanggalnya masih bisa?',
+    ].join('\n');
+    $<HTMLAnchorElement>('[data-send]').href = wa(msg);
+    $$('[data-pick-attire]').forEach((b) => b.classList.toggle('is-on', !!a && b.dataset.pickAttire === a.id));
+  }
+  [baseSel, attSel, ...$$<HTMLInputElement>('input[name="loc"]')].forEach((el) => el.addEventListener('change', calc));
+  const goBooking = () => $('#booking').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  $$<HTMLButtonElement>('[data-use]').forEach((b) =>
+    b.addEventListener('click', () => {
+      baseSel.value = b.dataset.use!;
+      calc();
+      goBooking();
+    }),
+  );
+  $$<HTMLButtonElement>('[data-pick-attire]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (baseSel.value === 'lengkap') baseSel.value = 'akad-resepsi';
+      attSel.value = b.dataset.pickAttire!;
+      calc();
+      goBooking();
+    }),
+  );
+  calc();
+
+  /* ---------- Attire colour filter ---------- */
+  $$<HTMLButtonElement>('[data-color]').forEach((b) =>
+    b.addEventListener('click', () => {
+      $$('[data-color]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const c = b.dataset.color;
+      let shown = 0;
+      $$('[data-dress]').forEach((d) => {
+        const on = c === 'semua' || d.dataset.dress === c;
+        d.classList.toggle('is-hidden', !on);
+        d.classList.remove('pop');
+        if (on) {
+          shown++;
+          void d.offsetWidth;
+          d.classList.add('pop');
+        }
+      });
+      $('[data-attire-empty]').hidden = shown > 0;
+    }),
+  );
+
+  /* ---------- Lightbox ---------- */
+  const lb = $<HTMLDialogElement>('[data-lightbox]');
+  const lbImg = $<HTMLImageElement>('[data-lb-img]');
+  let li = 0;
+  function show(i: number) {
+    li = (i + gallery.length) % gallery.length;
+    const g = gallery[li];
+    lbImg.src = photo(g.id, 1200, g.tall ? 1600 : 1200, 75);
+    lbImg.alt = g.alt;
+    $('[data-lb-cap]').textContent = `${g.alt} (${li + 1}/${gallery.length})`;
+  }
+  $$<HTMLButtonElement>('[data-shot]').forEach((b) =>
+    b.addEventListener('click', () => {
+      show(Number(b.dataset.shot));
+      lb.showModal();
+    }),
+  );
+  $$<HTMLButtonElement>('[data-lb-step]').forEach((b) => b.addEventListener('click', () => show(li + Number(b.dataset.lbStep))));
+  $('[data-lb-close]').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => e.target === lb && lb.close());
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(li + 1);
+    if (e.key === 'ArrowLeft') show(li - 1);
+  });
+</script>

@@ -1,6 +1,6 @@
 # Web demos
 
-Seven demo sites for fictional Indonesian businesses and communities, used as portfolio samples for the website service (see `../website-service-indonesia.md`).
+Ten demo sites for fictional Indonesian businesses and communities, used as portfolio samples for the website service (see `../website-service-indonesia.md`).
 
 | Path | Demo | Package it shows |
 |---|---|---|
@@ -11,6 +11,9 @@ Seven demo sites for fictional Indonesian businesses and communities, used as po
 | `/restoran` | Pawon Simbah: Javanese restaurant | Landing Page Restoran (photo menu, order slip → WA, table booking → WA, live open/closed status, branches) |
 | `/klub-motor` | Jejak Aspal Touring Club: motorcycle touring club | Company Profile Komunitas (event calendar with quotas, riding formation & hand signals, chapters, board, gallery lightbox, merch, join form with live member card → WA) |
 | `/mancing` | Joran Senja: fishing community | Community site (video, members, schedule, gallery) |
+| `/rental` | Lajur Rent Car: car rental, Surabaya | Rental (fleet with day/week/month prices, class filter, price checker with discounts & delivery → WA, rental terms) |
+| `/mua` | Laksmi Rias & Busana: makeup artist + attire rental, Semarang | MUA (pricelist tabs, availability calendar, package calculator with DP → WA, attire catalog by colour, portfolio lightbox) |
+| `/dekorasi` | Kembang Gading Dekorasi: wedding decoration, Pekanbaru | Decoration (theme studio, packages, package builder + availability calendar → WA, filterable gallery lightbox) |
 
 The home page `/` is the Mocu Digital sales page (since 2026-12-15): a static `public/index.html` with inline CSS/JS, moved here from the mogacuan.id hub by `mogacuan-hub/tools/to-mocu.cjs` (fonts and demo screenshots in `public/assets/`, link preview `public/og/home.jpg`). Its prices, "Cara kerja" steps and FAQ are typed in the HTML, so keep them in step with `src/data/harga.ts` by hand.
 
@@ -20,9 +23,9 @@ And `/kenapa-website`: why an UMKM needs a website, with two calculators, for Wh
 
 Stack: Astro 7 + Tailwind 4, static output. The klinik, catering, toko and wedding demos use inline SVG art only. The fishing demo uses real photos (optimized to WebP by `astro:assets`) and short MP4 clips that load only when scrolled into view and are skipped on data-saver.
 
-### Media credits (restaurant and touring club demos)
+### Media credits (restaurant, touring club, rental, MUA and decoration demos)
 
-- Photos are hotlinked from the [Unsplash](https://unsplash.com) CDN (free under the [Unsplash License](https://unsplash.com/license)) and sized per breakpoint with its URL params. The photo ids live in `src/data/restoran.ts` and `src/data/touring.ts`; for a client build, swap them for the client's own photos. Touring club board members get drawn helmet avatars because the people in the photos are not them.
+- Photos are hotlinked from the [Unsplash](https://unsplash.com) CDN (free under the [Unsplash License](https://unsplash.com/license)) and sized per breakpoint with its URL params (`src/lib/unsplash.ts`). The photo ids live in `src/data/restoran.ts`, `touring.ts`, `rental.ts`, `mua.ts` and `dekorasi.ts`; the people and work in them are not the fictional businesses' clients; for a client build, swap them for the client's own photos. Touring club board members get drawn helmet avatars because the people in the photos are not them.
 
 ### Media credits (fishing demo)
 
