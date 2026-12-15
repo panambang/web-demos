@@ -12,7 +12,9 @@ Seven demo sites for fictional Indonesian businesses and communities, used as po
 | `/klub-motor` | Jejak Aspal Touring Club: motorcycle touring club | Company Profile Komunitas (event calendar with quotas, riding formation & hand signals, chapters, board, gallery lightbox, merch, join form with live member card → WA) |
 | `/mancing` | Joran Senja: fishing community | Community site (video, members, schedule, gallery) |
 
-Also `/harga`: the real pricelist for the website service (prices in `src/data/harga.ts`). Set `WA_NUMBER` in that file to route its WhatsApp buttons to your number.
+The home page `/` is the Mocu Digital sales page (since 2026-12-15): a static `public/index.html` with inline CSS/JS, moved here from the mogacuan.id hub by `mogacuan-hub/tools/to-mocu.cjs` (fonts and demo screenshots in `public/assets/`, link preview `public/og/home.jpg`). Its prices, "Cara kerja" steps and FAQ are typed in the HTML, so keep them in step with `src/data/harga.ts` by hand.
+
+Also `/harga`: the real pricelist for the website service (prices in `src/data/harga.ts`, same ink/cream/sun look as the home page). Set `WA_NUMBER` in that file to route its WhatsApp buttons to your number. The deal flow on both pages (free sample → 7-day trial on our subdomain → 50% when they keep it → 50% when live) must match `closing-kit/README.md` §1.
 
 And `/kenapa-website`: why an UMKM needs a website, with two calculators, for WhatsApp chats and the Instagram bio. Every number on it needs a source in its `sources` list; its prices are written in the page itself, so update them together with `harga.ts`. These two are the only indexable pages.
 

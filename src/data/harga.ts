@@ -19,10 +19,11 @@ export const freeSample = waTo(
 
 export type Paket = {
   name: string;
-  price: number;
-  from?: boolean; // show "mulai" prefix more prominently (custom work)
+  /** Omit for quote-only work: the card then shows "Sesuai kebutuhan" instead of a price. */
+  price?: number;
   time: string;
   features: string[];
+  /** Highlighted card with a "Rekomendasi" badge (not "paling diminati": we don't claim demand we can't show). */
   featured?: boolean;
 };
 
@@ -31,8 +32,14 @@ export type Kategori = {
   title: string;
   blurb: string;
   demo?: { href: string; label: string };
+  /** Year-2+ running cost, shown under the cards so nobody has to ask "bayar lagi tiap tahun?". */
+  renewal: string;
   pakets: Paket[];
 };
+
+/** Lowest listed price of a category, for "mulai Rp…" chips. */
+export const fromPrice = (k: Kategori) =>
+  Math.min(...k.pakets.flatMap((p) => (p.price === undefined ? [] : [p.price])));
 
 export const kategori: Kategori[] = [
   {
@@ -40,18 +47,25 @@ export const kategori: Kategori[] = [
     title: 'Landing Page',
     blurb: 'Satu halaman untuk promosi produk, iklan Instagram/TikTok, atau acara. Dirancang untuk satu tujuan: mengajak pengunjung menghubungi Anda lewat WhatsApp.',
     demo: { href: 'catering', label: 'Lihat contoh: Dapur Sehari' },
+    renewal: 'Tahun ke-2 dan seterusnya cukup ±Rp250.000 per tahun untuk perpanjangan domain. Hosting gratis selama website di kami.',
     pakets: [
       {
         name: 'Hemat',
         price: 1_500_000,
         time: '3–5 hari kerja',
-        features: ['1 halaman, hingga 6 bagian', 'Tombol WhatsApp', 'Tampilan responsif di HP', '1 kali revisi'],
+        featured: true,
+        features: [
+          '1 halaman, hingga 6 bagian',
+          'Tombol WhatsApp',
+          'Tampilan responsif di HP',
+          'Bisa dicoba 7 hari gratis sebelum bayar',
+          '1 kali revisi',
+        ],
       },
       {
         name: 'Bisnis',
         price: 3_500_000,
         time: '7–10 hari kerja',
-        featured: true,
         features: [
           'Desain khusus sesuai brand, hingga 10 bagian',
           'Formulir kontak',
@@ -67,11 +81,13 @@ export const kategori: Kategori[] = [
     title: 'Company Profile',
     blurb: 'Website resmi untuk klinik, kantor, sekolah, atau usaha jasa. Membuat bisnis Anda tampil profesional, tepercaya, dan mudah ditemukan di Google.',
     demo: { href: 'klinik', label: 'Lihat contoh: Klinik Gigi Arunika' },
+    renewal: 'Tahun ke-2 dan seterusnya ±Rp300.000 per tahun untuk domain dan hosting.',
     pakets: [
       {
         name: 'Starter',
         price: 4_500_000,
         time: 'sekitar 2 minggu',
+        featured: true,
         features: [
           '5 halaman',
           'Halaman berita dan galeri yang bisa Anda perbarui sendiri',
@@ -84,7 +100,6 @@ export const kategori: Kategori[] = [
         name: 'Pro',
         price: 9_000_000,
         time: '3–4 minggu',
-        featured: true,
         features: [
           '8–12 halaman',
           'Dua bahasa (Indonesia dan Inggris)',
@@ -101,11 +116,13 @@ export const kategori: Kategori[] = [
     title: 'Toko Online',
     blurb: 'Berjualan di website sendiri tanpa potongan komisi marketplace. Mulai dari katalog WhatsApp, lalu kembangkan menjadi toko online lengkap.',
     demo: { href: 'toko', label: 'Lihat contoh: Kopi Lereng' },
+    renewal: 'Tahun ke-2 dan seterusnya ±Rp300.000 per tahun untuk domain dan hosting.',
     pakets: [
       {
         name: 'Katalog WhatsApp',
         price: 4_000_000,
         time: 'sekitar 2 minggu',
+        featured: true,
         features: [
           'Hingga 50 produk',
           'Kategori produk',
@@ -114,28 +131,13 @@ export const kategori: Kategori[] = [
         ],
       },
       {
-        name: 'Toko Lengkap',
-        price: 12_000_000,
-        time: '4–6 minggu',
-        featured: true,
-        features: [
-          'Toko online berbasis WooCommerce',
-          'Pembayaran QRIS, Virtual Account, dan e-wallet (Midtrans/Xendit)',
-          'Ongkos kirim otomatis (JNE, SiCepat, J&T, dan lainnya)',
-          'Input hingga 50 produk',
-          'Pelatihan pengelolaan toko',
-        ],
-      },
-      {
-        name: 'Custom / Integrasi',
-        price: 35_000_000,
-        from: true,
+        name: 'Toko Lengkap & Sistem Khusus',
         time: 'sesuai proyek',
         features: [
-          'Sistem backend khusus',
-          'Sinkronisasi stok dengan marketplace',
-          'Integrasi dengan ERP atau sistem internal',
-          'Harga sesuai kebutuhan proyek',
+          'Pembayaran QRIS, Virtual Account, dan e-wallet (Midtrans/Xendit)',
+          'Ongkos kirim otomatis (JNE, SiCepat, J&T, dan lainnya)',
+          'Sinkronisasi stok dengan marketplace, ERP, atau sistem internal',
+          'Penawaran tertulis setelah kami pahami kebutuhan Anda',
         ],
       },
     ],
@@ -146,7 +148,7 @@ export const included = [
   { title: 'Domain .com dan hosting 1 tahun', desc: 'Domain didaftarkan atas nama Anda sebagai pemilik.' },
   { title: 'Sertifikat SSL (https)', desc: 'Koneksi aman untuk formulir dan pembayaran, dengan ikon gembok di browser.' },
   { title: 'Cepat diakses dari HP', desc: 'Dioptimalkan untuk HP Android dan jaringan seluler.' },
-  { title: 'Garansi perbaikan 30 hari', desc: 'Jika ada kesalahan setelah website tayang, saya perbaiki tanpa biaya.' },
+  { title: 'Garansi perbaikan 30 hari', desc: 'Jika ada kesalahan setelah website tayang, kami perbaiki tanpa biaya.' },
 ];
 
 export const addons = [
@@ -179,31 +181,57 @@ export const maintenance = [
   },
 ];
 
+/**
+ * How a Landing Page deal runs since 2026-12-09: free sample, free 7-day trial on our subdomain,
+ * pay only if they keep it. Keep in line with closing-kit/README.md §1 and the hub's "Cara kerja".
+ */
 export const steps = [
-  { title: 'Konsultasi gratis', desc: 'Ceritakan bisnis dan kebutuhan Anda lewat WhatsApp.' },
-  { title: 'Penawaran', desc: 'Saya kirimkan rincian pekerjaan, biaya, dan jadwal secara tertulis.' },
-  { title: 'Uang muka 50%', desc: 'Pengerjaan dimulai setelah uang muka dan materi (teks, foto, logo) diterima.' },
-  { title: 'Desain dan pengembangan', desc: 'Anda dapat memantau perkembangan website secara online.' },
-  { title: 'Revisi', desc: 'Sesuai jumlah revisi pada paket yang dipilih.' },
-  { title: 'Pelunasan dan peluncuran', desc: 'Setelah pelunasan 50%, website ditayangkan dan seluruh akses diserahkan kepada Anda.' },
+  {
+    title: 'Contoh gratis',
+    tag: '1–2 hari',
+    desc: 'Kirim nama usaha dan link TikTok, Instagram, atau Google Maps. Kami kirim link contoh website untuk usaha Anda.',
+  },
+  {
+    title: 'Coba 7 hari, gratis',
+    tag: 'Rp0',
+    desc: 'Website tayang di alamat kami tanpa label contoh, jadi bisa langsung Anda bagikan ke pelanggan. Belum ada pembayaran.',
+  },
+  {
+    title: 'Cocok? Baru bayar 50%',
+    tag: 'Rp750 rb',
+    desc: 'Setelah itu kami daftarkan domain .com atas nama Anda. Tidak cocok? Tidak perlu bayar apa pun.',
+  },
+  {
+    title: 'Tayang di domain Anda',
+    tag: 'Rp750 rb',
+    desc: 'Pelunasan saat website sudah aktif di domain Anda. Semua akses diserahkan dan garansi 30 hari berjalan.',
+  },
 ];
+
+/** Shown under the steps: the trial is for Landing Pages; bigger builds keep the deposit flow. */
+export const stepsNote =
+  'Alur coba gratis ini untuk paket Landing Page. Untuk Company Profile dan Toko Online, setelah contoh gratis kami kirim penawaran tertulis, lalu pengerjaan dimulai setelah uang muka 50%.';
 
 export const faqs = [
   {
+    q: 'Benar bisa dicoba dulu sebelum bayar?',
+    a: 'Benar, untuk paket Landing Page. Setelah contoh gratis, website Anda tayang 7 hari di alamat kami tanpa label contoh, dan bisa dibagikan ke pelanggan. Kalau cocok, baru bayar 50% dan kami daftarkan domain .com atas nama Anda. Kalau tidak cocok, cukup kabari kami. Tidak ada biaya apa pun.',
+  },
+  {
     q: 'Mengapa harga tertulis "mulai dari"?',
-    a: 'Harga tersebut berlaku untuk isi standar setiap paket. Jika ada fitur atau halaman tambahan, biayanya saya hitung dan cantumkan dengan jelas di penawaran sebelum pengerjaan dimulai. Tidak ada biaya tersembunyi.',
+    a: 'Harga tersebut berlaku untuk isi standar setiap paket. Jika ada fitur atau halaman tambahan, biayanya kami hitung dan cantumkan dengan jelas di penawaran sebelum pengerjaan dimulai. Tidak ada biaya tersembunyi.',
   },
   {
     q: 'Apa saja yang perlu saya siapkan?',
-    a: 'Logo, foto produk atau tempat usaha, deskripsi singkat bisnis, serta daftar produk atau layanan. Jika belum ada, saya bisa membantu dengan tambahan biaya untuk penulisan konten dan desain logo.',
+    a: 'Untuk contoh gratis, tidak perlu menyiapkan apa pun: kami pakai foto dan info dari TikTok, Instagram, atau Google Maps Anda. Untuk website final, sebaiknya ada logo, foto produk atau tempat usaha, serta daftar produk atau layanan dan harganya. Jika belum ada, kami bisa membantu dengan tambahan biaya untuk penulisan konten dan desain logo.',
   },
   {
     q: 'Berapa biaya di tahun kedua?',
-    a: 'Untuk landing page sekitar Rp250.000 per tahun, hanya perpanjangan domain. Hosting tetap gratis selama website dikelola oleh kami. Untuk company profile sekitar Rp300.000 per tahun (domain dan hosting). Untuk toko online WooCommerce sekitar Rp1,2 juta per tahun. Biaya ini sudah termasuk jika Anda berlangganan paket pemeliharaan bulanan.',
+    a: 'Untuk landing page sekitar Rp250.000 per tahun, hanya perpanjangan domain. Hosting tetap gratis selama website dikelola oleh kami. Untuk company profile sekitar Rp300.000 per tahun (domain dan hosting). Untuk toko online WooCommerce sekitar Rp1,2 juta per tahun. Tidak ada biaya bulanan wajib: paket perawatan bulanan hanya untuk yang ingin perubahan isi dan keamanan diurus kami.',
   },
   {
     q: 'Apakah saya bisa mengubah isi website sendiri?',
-    a: 'Bisa, untuk paket Company Profile dan Toko Online. Anda mendapatkan akses panel admin beserta pelatihan singkat. Untuk landing page, perubahan biasanya saya kerjakan, atau melalui paket pemeliharaan.',
+    a: 'Bisa, untuk paket Company Profile dan Toko Online. Anda mendapatkan akses panel admin beserta pelatihan singkat. Untuk landing page, perubahan cukup dikabari lewat WhatsApp dan kami kerjakan, gratis selama 3 bulan pertama untuk 3 klien pertama; setelah itu bayar per perubahan atau lewat paket perawatan bulanan.',
   },
   {
     q: 'Berapa biaya payment gateway?',

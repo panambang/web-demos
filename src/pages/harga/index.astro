@@ -2,44 +2,173 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { url, rupiah, BRAND } from '../../lib/util';
-import { kategori, included, addons, maintenance, steps, faqs, waTo, EMAIL, mailto, freeSample } from '../../data/harga';
+import {
+  kategori,
+  fromPrice,
+  included,
+  addons,
+  maintenance,
+  steps,
+  stepsNote,
+  faqs,
+  waTo,
+  EMAIL,
+  mailto,
+  freeSample,
+} from '../../data/harga';
 
+// Same look as the home page (public/index.html): ink / cream / sun, Bricolage + Jakarta.
 const CHECK = 'M5 12.5l4.5 4.5L19 7.5';
 const ARROW = 'M5 12h14M13 6l6 6-6 6';
 const WA_ICON =
   'M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.6l-4.5.9zM9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.4-1.9-1-1 .8c-1.2-.5-2.2-1.5-2.7-2.7l.8-1-1-1.9z';
-
 const MAIL_ICON = 'M3 6h18v12H3zM3 7l9 6 9-6';
+const CAL_ICON = 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4';
 
-const consult = waTo('Halo, saya ingin berkonsultasi tentang pembuatan website.');
+const consult = waTo('Halo Mocu Digital, saya ingin berkonsultasi tentang pembuatan website.');
 const order = (cat: string, name: string) =>
-  waTo(`Halo, saya tertarik dengan paket ${cat} – ${name}. Boleh minta informasi lebih lanjut?`);
+  waTo(`Halo Mocu Digital, saya tertarik dengan paket ${cat} – ${name}. Boleh minta informasi lebih lanjut?`);
+const jt = (n: number) => `${rupiah(n / 1_000_000)} jt`;
 ---
 
 <Base
   title={`Harga Jasa Pembuatan Website — ${BRAND}`}
-  description="Daftar harga jasa pembuatan landing page, company profile, dan toko online untuk UMKM dan bisnis di Indonesia. Mulai Rp1,5 juta, sudah termasuk domain dan hosting."
-  bodyClass="min-h-screen bg-slate-950 font-sans text-slate-300"
+  description="Harga jasa website UMKM: landing page mulai Rp1,5 juta, sudah termasuk domain dan hosting. Coba 7 hari gratis, bayar hanya kalau cocok. Tahun kedua cukup ±Rp250 ribu."
+  bodyClass="hg min-h-screen bg-[#F5F3EC] text-[#0B1A17]"
+  themeColor="#06100E"
   bare
   noindex={false}
 >
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-      <a href={url('harga')} class="leading-tight">
-        <span class="block font-semibold text-white">{BRAND}</span>
-        <span class="block text-xs text-slate-400">Jasa Pembuatan Website</span>
+  <style is:global>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url(/assets/fonts/bricolage.woff2) format('woff2');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Jakarta';
+      src: url(/assets/fonts/jakarta.woff2) format('woff2');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    .hg {
+      font-family: 'Jakarta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .hg h1,
+    .hg h2,
+    .hg h3,
+    .hg .disp {
+      font-family: 'Bricolage', 'Jakarta', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+      font-weight: 750;
+    }
+    .hg .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0f766e;
+    }
+    .hg .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+    .hg .dark .eyebrow {
+      color: #5eead4;
+    }
+    .hg .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15.5px;
+      white-space: nowrap;
+      transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+    }
+    .hg .btn:hover {
+      transform: translateY(-2px);
+    }
+    .hg .btn:active {
+      transform: translateY(2px);
+    }
+    .hg .btn-sun {
+      background: #facc15;
+      color: #1a1405;
+      box-shadow:
+        0 4px 0 #b88a04,
+        0 12px 28px -10px rgba(250, 204, 21, 0.55);
+    }
+    .hg .btn-wa {
+      background: #22c55e;
+      color: #04210f;
+      box-shadow:
+        0 4px 0 #15803d,
+        0 12px 28px -12px rgba(34, 197, 94, 0.6);
+    }
+    .hg .btn-ghost {
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .hg .btn-line {
+      border: 1.5px solid #0b1a17;
+      color: #0b1a17;
+    }
+    .hg .btn-line:hover {
+      background: #0b1a17;
+      color: #fff;
+    }
+    .hg .btn-ink {
+      background: #06100e;
+      color: #fff;
+    }
+    .hg :focus-visible {
+      outline: 3px solid #facc15;
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+  </style>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#06100E]/85 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <a href={url('/')} class="flex items-center gap-2.5 text-white" aria-label={`${BRAND}, beranda`}>
+        <span class="grid h-9 w-9 place-items-center rounded-[11px] bg-[#FDE68A]">
+          <svg viewBox="170 340 930 440" class="h-4 w-8" aria-hidden="true">
+            <g fill="none" stroke="#1A1405" stroke-width="100" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M230,720 V490 A90,90 0 0 1 410,490 V720 M410,490 A90,90 0 0 1 590,490 V720"></path>
+              <path d="M992,429 A160,160 0 1 0 992,691"></path>
+            </g>
+            <circle cx="1035" cy="560" r="56" fill="#0F766E"></circle>
+          </svg>
+        </span>
+        <span class="disp text-[19px] leading-none font-extrabold">
+          {BRAND}
+          <small class="mt-1 block font-sans text-[10px] font-bold tracking-[.18em] text-[#5EEAD4]">JASA WEBSITE UMKM</small>
+        </span>
       </a>
-      <nav class="hidden items-center gap-6 text-sm md:flex">
-        {kategori.map((k) => <a href={`#${k.id}`} class="hover:text-white">{k.title}</a>)}
-        <a href="#pemeliharaan" class="hover:text-white">Maintenance</a>
-        <a href={url('/')} class="hover:text-white">Contoh Website</a>
+      <nav class="hidden items-center gap-1 text-[15px] font-semibold text-[#C9D8D4] md:flex">
+        {kategori.map((k) => <a href={`#${k.id}`} class="rounded-full px-3.5 py-2 hover:bg-white/5 hover:text-white">{k.title}</a>)}
+        <a href="#cara-kerja" class="rounded-full px-3.5 py-2 hover:bg-white/5 hover:text-white">Cara kerja</a>
+        <a href={url('/#karya')} class="rounded-full px-3.5 py-2 hover:bg-white/5 hover:text-white">Portofolio</a>
       </nav>
-      <a
-        href={consult}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold whitespace-nowrap text-slate-950 hover:bg-emerald-400"
-      >
+      <a href={consult} target="_blank" rel="noopener" class="btn btn-sun !min-h-[42px] !px-4 !text-sm">
         <Icon d={WA_ICON} class="h-4 w-4" /> Konsultasi
       </a>
     </div>
@@ -47,123 +176,143 @@ const order = (cat: string, name: string) =>
 
   <main>
     <!-- Hero -->
-    <section class="mx-auto max-w-6xl px-5 pt-16 pb-12 sm:pt-24">
-      <p class="text-sm font-semibold tracking-widest text-amber-400 uppercase">Daftar Harga</p>
-      <h1 class="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-        Jasa pembuatan website untuk bisnis Indonesia
-      </h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
-        Landing page, company profile, dan toko online yang cepat diakses dari HP serta terhubung dengan WhatsApp, QRIS,
-        dan ongkos kirim kurir lokal. Harga transparan, sudah termasuk domain dan hosting untuk tahun pertama.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        {
-          kategori.map((k) => (
-            <a
-              href={`#${k.id}`}
-              class="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:border-slate-500 hover:text-white"
-            >
-              {k.title}{' '}
-              <span class="text-amber-400">
-                mulai {rupiah(Math.min(...k.pakets.map((p) => p.price)) / 1_000_000)} juta
-              </span>
-            </a>
-          ))
-        }
+    <section class="dark relative overflow-hidden bg-[#06100E] text-white">
+      <div
+        class="pointer-events-none absolute inset-0"
+        style="background:radial-gradient(60% 50% at 80% 20%,rgba(20,184,166,.25),transparent 70%),radial-gradient(50% 60% at 40% 120%,rgba(15,118,110,.45),transparent 70%)"
+      >
       </div>
-
-      <!-- Free sample offer -->
-      <div class="mt-10 flex flex-col gap-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 sm:flex-row sm:items-center sm:justify-between">
-        <p class="max-w-2xl text-sm leading-relaxed text-slate-300">
-          <strong class="text-white">Lihat dulu sebelum memutuskan.</strong> Kirim nama usaha dan link TikTok, Instagram, atau Google Maps Anda. Saya
-          buatkan contoh halaman untuk usaha Anda dalam 1–2 hari, gratis dan tanpa kewajiban.
+      <div class="relative mx-auto max-w-6xl px-5 pt-14 pb-16 sm:pt-20 sm:pb-20">
+        <span class="eyebrow">Daftar harga</span>
+        <h1 class="mt-4 max-w-3xl text-[clamp(36px,6vw,64px)]">Harga jelas. Coba dulu, baru bayar.</h1>
+        <p class="mt-5 max-w-2xl text-lg text-[#9FB3AE]">
+          Landing page, company profile, dan toko online yang ringan di HP dan langsung tersambung ke WhatsApp. Sudah
+          termasuk domain .com dan hosting tahun pertama, atas nama Anda.
         </p>
-        <a
-          href={freeSample}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-slate-950 hover:bg-emerald-400"
-        >
-          <Icon d={WA_ICON} class="h-4 w-4" /> Minta contoh gratis
-        </a>
+        <div class="mt-8 flex flex-wrap gap-3">
+          {
+            kategori.map((k) => (
+              <a
+                href={`#${k.id}`}
+                class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-[#D7E6E2] hover:border-white/40"
+              >
+                {k.title} <span class="text-[#FACC15]">mulai {jt(fromPrice(k))}</span>
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- Trial offer -->
+        <div class="mt-10 grid gap-6 rounded-[26px] border border-[#FACC15]/30 bg-white/[.04] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <p class="disp text-2xl text-white sm:text-3xl">
+              Coba 7 hari, gratis. <span class="text-[#FACC15]">Bayar hanya kalau cocok.</span>
+            </p>
+            <p class="mt-3 max-w-2xl text-[#9FB3AE]">
+              Kirim nama usaha dan link TikTok, Instagram, atau Google Maps. Dalam 1–2 hari kami buatkan contoh website
+              untuk usaha Anda. Suka? Pakai 7 hari dan bagikan ke pelanggan. Tidak cocok? Tidak bayar apa pun.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href={freeSample} target="_blank" rel="noopener" class="btn btn-sun">
+              <Icon d={WA_ICON} class="h-5 w-5" /> Minta contoh gratis
+            </a>
+            <a href="#cara-kerja" class="btn btn-ghost">Cara kerjanya</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Package categories -->
     {
-      kategori.map((k) => (
-        <section id={k.id} class="mx-auto max-w-6xl scroll-mt-20 px-5 py-12">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div class="max-w-2xl">
-              <h2 class="text-2xl font-bold text-white sm:text-3xl">{k.title}</h2>
-              <p class="mt-2 text-slate-400">{k.blurb}</p>
+      kategori.map((k, i) => (
+        <section id={k.id} class={`scroll-mt-16 ${i % 2 ? 'bg-white' : ''}`}>
+          <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div class="max-w-2xl">
+                <span class="eyebrow">{k.title}</span>
+                <h2 class="mt-3 text-[clamp(30px,4vw,44px)]">{k.blurb.split('.')[0]}.</h2>
+                <p class="mt-3 text-[#4F5E5A]">{k.blurb.split('.').slice(1).join('.').trim()}</p>
+              </div>
+              {k.demo && (
+                <a href={url(k.demo.href)} class="font-bold text-[#0F766E] hover:underline">
+                  {k.demo.label} →
+                </a>
+              )}
             </div>
-            {k.demo && (
-              <a href={url(k.demo.href)} class="text-sm font-semibold text-amber-400 hover:text-amber-300">
-                {k.demo.label} →
-              </a>
-            )}
-          </div>
 
-          <div class={`mt-8 grid gap-6 ${k.pakets.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
-            {k.pakets.map((p) => (
-              <div
-                class={`relative flex flex-col rounded-2xl border p-6 sm:p-7 ${
-                  p.featured
-                    ? 'border-amber-400/70 bg-slate-900 shadow-lg shadow-amber-500/5'
-                    : 'border-slate-800 bg-slate-900/50'
-                }`}
-              >
-                {p.featured && (
-                  <span class="absolute -top-3 left-6 rounded-full bg-amber-400 px-3 py-0.5 text-xs font-semibold text-slate-950">
-                    Paling diminati
-                  </span>
-                )}
-                <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">{k.title}</p>
-                <h3 class="mt-1 text-xl font-semibold text-white">{p.name}</h3>
-                <p class="mt-4 text-sm text-slate-400">Mulai dari</p>
-                <p class="text-3xl font-bold tracking-tight text-white">{rupiah(p.price)}</p>
-                <p class="mt-1 text-sm text-slate-400">Waktu pengerjaan {p.time}</p>
-                <ul class="mt-6 flex-1 space-y-3 text-sm">
-                  {p.features.map((f) => (
-                    <li class="flex gap-2.5">
-                      <Icon d={CHECK} class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={order(k.title, p.name)}
-                  target="_blank"
-                  rel="noopener"
-                  class={`mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold ${
+            <div class="mt-10 grid gap-6 md:grid-cols-2">
+              {k.pakets.map((p) => (
+                <div
+                  class={`relative flex flex-col rounded-[22px] border p-7 sm:p-8 ${
                     p.featured
-                      ? 'bg-amber-400 text-slate-950 hover:bg-amber-300'
-                      : 'bg-slate-800 text-white hover:bg-slate-700'
+                      ? 'dark border-[#06100E] bg-[#06100E] text-white shadow-[0_30px_60px_-30px_rgba(6,16,14,.6)]'
+                      : 'border-[#E3E0D6] bg-white'
                   }`}
                 >
-                  {p.from ? 'Minta penawaran' : 'Pilih paket ini'} <Icon d={ARROW} class="h-4 w-4" />
-                </a>
-              </div>
-            ))}
+                  {p.featured && (
+                    <span class="absolute -top-3.5 left-7 rounded-full bg-[#FACC15] px-3 py-1 text-xs font-extrabold tracking-[.1em] text-[#1A1405] uppercase">
+                      Rekomendasi
+                    </span>
+                  )}
+                  <h3 class="text-2xl">{p.name}</h3>
+                  {p.price !== undefined ? (
+                    <>
+                      <p class={`mt-4 text-sm ${p.featured ? 'text-[#9FB3AE]' : 'text-[#4F5E5A]'}`}>mulai dari</p>
+                      <p class="disp text-[40px]">{rupiah(p.price)}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p class="mt-4 text-sm text-[#4F5E5A]">harga</p>
+                      <p class="disp text-[32px] leading-[1.25]">Sesuai kebutuhan</p>
+                    </>
+                  )}
+                  <p class={`mt-1 text-sm ${p.featured ? 'text-[#9FB3AE]' : 'text-[#4F5E5A]'}`}>Waktu pengerjaan {p.time}</p>
+                  <ul class="mt-6 flex-1 space-y-3 text-[15px]">
+                    {p.features.map((f) => (
+                      <li class="flex gap-2.5">
+                        <Icon d={CHECK} class={`mt-1 h-4 w-4 shrink-0 ${p.featured ? 'text-[#5EEAD4]' : 'text-[#0F766E]'}`} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={order(k.title, p.name)}
+                    target="_blank"
+                    rel="noopener"
+                    class={`btn mt-8 ${p.featured ? 'btn-sun' : 'btn-line'}`}
+                  >
+                    {p.price === undefined ? 'Minta penawaran' : 'Tanya paket ini'} <Icon d={ARROW} class="h-4 w-4" />
+                  </a>
+                </div>
+              ))}
+            </div>
+
+            <p class="mt-6 flex gap-3 rounded-2xl border border-[#99F6E4] bg-[#CCFBF1]/50 px-5 py-4 text-[15px] text-[#0B1A17]">
+              <Icon d={CAL_ICON} class="mt-0.5 h-5 w-5 shrink-0 text-[#0F766E]" />
+              <span>
+                <b>Setelah tahun pertama:</b> {k.renewal.replace('Tahun ke-2 dan seterusnya ', '')}
+              </span>
+            </p>
           </div>
         </section>
       ))
     }
 
     <!-- Included in every package -->
-    <section class="border-y border-slate-800 bg-slate-900/40">
-      <div class="mx-auto max-w-6xl px-5 py-14">
-        <h2 class="text-2xl font-bold text-white">Semua paket sudah termasuk</h2>
-        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <section class="dark bg-[#06100E] text-[#E8F1EF]">
+      <div class="mx-auto max-w-6xl px-5 py-16">
+        <span class="eyebrow">Semua paket</span>
+        <h2 class="mt-3 text-[clamp(28px,3.6vw,40px)] text-white">Sudah termasuk, tanpa biaya tersembunyi.</h2>
+        <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {
             included.map((i) => (
               <div>
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                <div class="grid h-11 w-11 place-items-center rounded-xl bg-[#5EEAD4]/15 text-[#5EEAD4]">
                   <Icon d={CHECK} class="h-5 w-5" />
                 </div>
-                <h3 class="mt-4 font-semibold text-white">{i.title}</h3>
-                <p class="mt-1 text-sm text-slate-400">{i.desc}</p>
+                <h3 class="mt-4 text-lg text-white">{i.title}</h3>
+                <p class="mt-1 text-sm text-[#9FB3AE]">{i.desc}</p>
               </div>
             ))
           }
@@ -171,137 +320,145 @@ const order = (cat: string, name: string) =>
       </div>
     </section>
 
-    <!-- Add-ons -->
-    <section class="mx-auto max-w-6xl px-5 py-14">
-      <h2 class="text-2xl font-bold text-white">Biaya tambahan</h2>
-      <p class="mt-2 text-slate-400">Untuk kebutuhan di luar isi paket.</p>
-      <dl class="mt-6 divide-y divide-slate-800 rounded-2xl border border-slate-800">
-        {
-          addons.map((a) => (
-            <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
-              <dt class="text-slate-200">{a.name}</dt>
-              <dd class="font-semibold text-white">{a.price}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-
-    <!-- Maintenance -->
-    <section id="pemeliharaan" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-12">
-      <h2 class="text-2xl font-bold text-white sm:text-3xl">Pemeliharaan Website (Maintenance)</h2>
-      <p class="mt-2 max-w-2xl text-slate-400">
-        Layanan bulanan opsional agar website tetap aman, rutin dicadangkan, dan selalu dapat diakses. Perpanjangan domain
-        dan hosting saya urus, sehingga Anda bisa fokus mengembangkan bisnis.
-      </p>
-      <div class="mt-8 grid gap-6 md:grid-cols-3">
-        {
-          maintenance.map((m) => (
-            <div
-              class={`flex flex-col rounded-2xl border p-6 ${
-                m.featured ? 'border-amber-400/70 bg-slate-900' : 'border-slate-800 bg-slate-900/50'
-              }`}
-            >
-              <h3 class="text-lg font-semibold text-white">{m.name}</h3>
-              <p class="mt-3">
-                <span class="text-2xl font-bold text-white">{rupiah(m.price)}</span>
-                <span class="text-sm text-slate-400"> / bulan</span>
-              </p>
-              <ul class="mt-5 flex-1 space-y-2.5 text-sm">
-                {m.features.map((f) => (
-                  <li class="flex gap-2.5">
-                    <Icon d={CHECK} class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={order('Pemeliharaan Website', m.name)}
-                target="_blank"
-                rel="noopener"
-                class="mt-6 text-sm font-semibold text-amber-400 hover:text-amber-300"
-              >
-                Tanya paket ini →
-              </a>
-            </div>
-          ))
-        }
+    <!-- Process -->
+    <section id="cara-kerja" class="scroll-mt-16">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <span class="eyebrow">Cara kerja</span>
+        <h2 class="mt-3 max-w-2xl text-[clamp(30px,4vw,44px)]">Lihat hasilnya dulu, pakai dulu, baru bayar.</h2>
+        <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            steps.map((s, i) => (
+              <li class="flex flex-col rounded-[22px] border border-[#E3E0D6] bg-white p-6">
+                <span class="disp grid h-10 w-10 place-items-center rounded-full bg-[#06100E] text-lg text-[#FACC15]">{i + 1}</span>
+                <h3 class="mt-5 text-xl">{s.title}</h3>
+                <p class="mt-2 flex-1 text-[15px] text-[#4F5E5A]">{s.desc}</p>
+                <span class="mt-4 self-start rounded-full bg-[#FDE68A] px-3 py-1 text-xs font-bold text-[#1A1405]">{s.tag}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-6 max-w-3xl text-sm text-[#4F5E5A]">{stepsNote}</p>
       </div>
     </section>
 
-    <!-- Process -->
-    <section class="mx-auto max-w-6xl px-5 py-14">
-      <h2 class="text-2xl font-bold text-white sm:text-3xl">Cara kerja</h2>
-      <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          steps.map((s, i) => (
-            <li class="rounded-2xl border border-slate-800 p-6">
-              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-400 text-sm font-bold text-slate-950">
-                {i + 1}
-              </span>
-              <h3 class="mt-4 font-semibold text-white">{s.title}</h3>
-              <p class="mt-1 text-sm text-slate-400">{s.desc}</p>
-            </li>
-          ))
-        }
-      </ol>
+    <!-- FAQ -->
+    <section class="bg-white">
+      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:py-20 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <span class="eyebrow">Tanya jawab</span>
+          <h2 class="mt-3 text-[clamp(30px,4vw,44px)]">Yang sering ditanyakan.</h2>
+          <p class="mt-4 text-[#4F5E5A]">Belum terjawab? Tanyakan langsung, biasanya dibalas di hari yang sama.</p>
+          <a href={consult} target="_blank" rel="noopener" class="btn btn-wa mt-6">
+            <Icon d={WA_ICON} class="h-5 w-5" /> Tanya via WhatsApp
+          </a>
+        </div>
+        <div class="divide-y divide-[#E3E0D6] border-y border-[#E3E0D6]">
+          {
+            faqs.map((f, i) => (
+              <details class="group py-5" open={i === 0}>
+                <summary class="flex items-center justify-between gap-4 text-[17px] font-bold">
+                  {f.q}
+                  <span class="text-2xl text-[#0F766E] transition group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-3 text-[15px] leading-relaxed text-[#4F5E5A]">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="mx-auto max-w-3xl px-5 py-14">
-      <h2 class="text-2xl font-bold text-white sm:text-3xl">Pertanyaan yang sering ditanyakan</h2>
-      <div class="mt-8 divide-y divide-slate-800 border-y border-slate-800">
-        {
-          faqs.map((f) => (
-            <details class="group py-5">
-              <summary class="flex cursor-pointer items-center justify-between gap-4 font-medium text-white">
-                {f.q}
-                <span class="text-xl text-slate-500 transition group-open:rotate-45">+</span>
-              </summary>
-              <p class="mt-3 text-sm leading-relaxed text-slate-400">{f.a}</p>
-            </details>
-          ))
-        }
+    <!-- Optional extras: add-ons and monthly care -->
+    <section id="pemeliharaan" class="scroll-mt-16">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <span class="eyebrow">Tambahan (opsional)</span>
+        <h2 class="mt-3 max-w-3xl text-[clamp(28px,3.6vw,40px)]">Perlu lebih? Ada pilihannya. Tidak ada yang wajib.</h2>
+        <p class="mt-4 max-w-2xl text-[#4F5E5A]">
+          Tanpa layanan di bawah, website tetap jalan dan biaya tahun kedua hanya perpanjangan yang tertulis di tiap paket.
+          Perawatan bulanan cocok kalau Anda ingin perubahan isi dan keamanan diurus kami.
+        </p>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {
+            maintenance.map((m) => (
+              <div class="flex flex-col rounded-[22px] border border-[#E3E0D6] bg-white p-6">
+                <p class="text-xs font-bold tracking-[.14em] text-[#4F5E5A] uppercase">Perawatan bulanan</p>
+                <h3 class="mt-1 text-xl">{m.name}</h3>
+                <p class="mt-3">
+                  <span class="disp text-[28px]">{rupiah(m.price)}</span>
+                  <span class="text-sm text-[#4F5E5A]"> / bulan</span>
+                </p>
+                <ul class="mt-5 flex-1 space-y-2.5 text-sm">
+                  {m.features.map((f) => (
+                    <li class="flex gap-2.5">
+                      <Icon d={CHECK} class="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E]" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={order('Perawatan Website', m.name)}
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-6 text-sm font-bold text-[#0F766E] hover:underline"
+                >
+                  Tanya paket ini →
+                </a>
+              </div>
+            ))
+          }
+        </div>
+
+        <h3 class="mt-14 text-xl">Biaya tambahan di luar paket</h3>
+        <dl class="mt-4 divide-y divide-[#E3E0D6] rounded-[22px] border border-[#E3E0D6] bg-white">
+          {
+            addons.map((a) => (
+              <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-4">
+                <dt>{a.name}</dt>
+                <dd class="font-bold">{a.price}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="mx-auto max-w-6xl px-5 pt-6 pb-20">
-      <div class="rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 p-8 text-slate-950 sm:p-12">
-        <h2 class="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">Belum yakin paket mana yang cocok?</h2>
-        <p class="mt-3 max-w-xl text-slate-900/80">
-          Ceritakan kebutuhan bisnis Anda, saya bantu memilihkan paket yang tepat. Konsultasi gratis dan tanpa komitmen.
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href={consult}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 font-semibold text-white hover:bg-slate-800"
-          >
-            <Icon d={WA_ICON} class="h-5 w-5" /> Hubungi via WhatsApp
-          </a>
-          <a
-            href={mailto('Konsultasi pembuatan website')}
-            class="inline-flex items-center gap-2 rounded-full border-2 border-slate-950 px-6 py-2.5 font-semibold text-slate-950 hover:bg-slate-950 hover:text-white"
-          >
-            <Icon d={MAIL_ICON} class="h-5 w-5" /> {EMAIL}
-          </a>
+    <section class="px-5 pb-20">
+      <div class="dark relative mx-auto max-w-6xl overflow-hidden rounded-[30px] bg-[#06100E] p-8 text-white sm:p-14">
+        <div
+          class="pointer-events-none absolute inset-0"
+          style="background:radial-gradient(60% 70% at 100% 0%,rgba(20,184,166,.3),transparent 70%)"
+        >
+        </div>
+        <div class="relative">
+          <h2 class="max-w-2xl text-[clamp(30px,4.4vw,50px)]">
+            Penasaran website usaha Anda bakal <span class="text-[#FACC15]">seperti apa?</span>
+          </h2>
+          <p class="mt-4 max-w-xl text-[#9FB3AE]">
+            Kirim nama usaha dan link TikTok, Instagram, atau Google Maps. Contohnya jadi dalam 1–2 hari, gratis dan tanpa
+            kewajiban.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={freeSample} target="_blank" rel="noopener" class="btn btn-sun">
+              <Icon d={WA_ICON} class="h-5 w-5" /> Minta contoh gratis
+            </a>
+            <a href={mailto('Konsultasi pembuatan website')} class="btn btn-ghost">
+              <Icon d={MAIL_ICON} class="h-5 w-5" /> {EMAIL}
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-slate-500">
-      <p>
-        © 2026 {BRAND}. Harga dapat berubah
-        sewaktu-waktu.
-      </p>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <a href={mailto('Konsultasi pembuatan website')} class="text-slate-300 hover:underline">{EMAIL}</a>
-        <a href={url('kenapa-website')} class="text-slate-300 hover:underline">Kenapa UMKM perlu website?</a>
-        <a href={url('/')} class="text-slate-300 hover:underline">Lihat contoh website →</a>
+  <footer class="border-t border-[#E3E0D6]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-[#4F5E5A]">
+      <p>© 2026 {BRAND} · Melayani seluruh Indonesia, sepenuhnya online.</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold text-[#0B1A17]">
+        <a href={mailto('Konsultasi pembuatan website')} class="hover:underline">{EMAIL}</a>
+        <a href={url('kenapa-website')} class="hover:underline">Kenapa UMKM perlu website?</a>
+        <a href={url('/#karya')} class="hover:underline">Lihat contoh website →</a>
       </div>
     </div>
   </footer>
