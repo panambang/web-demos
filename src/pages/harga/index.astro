@@ -5,6 +5,7 @@ import { url, rupiah, BRAND } from '../../lib/util';
 import {
   kategori,
   fromPrice,
+  perdana,
   included,
   addons,
   maintenance,
@@ -29,6 +30,8 @@ const consult = waTo('Halo Mocu Digital, saya ingin berkonsultasi tentang pembua
 const order = (cat: string, name: string) =>
   waTo(`Halo Mocu Digital, saya tertarik dengan paket ${cat} – ${name}. Boleh minta informasi lebih lanjut?`);
 const jt = (n: number) => `${rupiah(n / 1_000_000)} jt`;
+const showPerdana = perdana.slotsLeft > 0;
+const perdanaAsk = waTo('Halo Mocu Digital, saya mau ambil Harga Klien Perdana (Landing Page Rp1 jt). Boleh dibuatkan contohnya dulu?\nNama usaha: \nLink TikTok / Instagram / Google Maps: ');
 ---
 
 <Base
@@ -212,6 +215,12 @@ const jt = (n: number) => `${rupiah(n / 1_000_000)} jt`;
               Kirim nama usaha dan link TikTok, Instagram, atau Google Maps. Dalam 1–2 hari kami buatkan contoh website
               untuk usaha Anda. Suka? Pakai 7 hari dan bagikan ke pelanggan. Tidak cocok? Tidak bayar apa pun.
             </p>
+            {showPerdana && (
+              <p class="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full bg-[#FACC15]/15 px-4 py-1.5 text-sm font-semibold text-[#FDE68A]">
+                <span class="rounded-full bg-[#FACC15] px-2 py-0.5 text-[11px] font-extrabold tracking-wider text-[#1A1405] uppercase">Klien perdana</span>
+                Landing page {jt(perdana.price)} (normal {jt(perdana.normal)}) · sisa {perdana.slotsLeft} dari {perdana.slots} slot
+              </p>
+            )}
           </div>
           <div class="flex flex-wrap gap-3">
             <a href={freeSample} target="_blank" rel="noopener" class="btn btn-sun">
@@ -240,6 +249,30 @@ const jt = (n: number) => `${rupiah(n / 1_000_000)} jt`;
                 </a>
               )}
             </div>
+
+            {k.id === 'landing-page' && showPerdana && (
+              <div id="perdana" class="mt-10 grid scroll-mt-20 gap-6 rounded-[26px] border-2 border-[#FACC15] bg-[#FFFBEB] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+                <div>
+                  <p class="text-xs font-extrabold tracking-[.14em] text-[#B45309] uppercase">
+                    Harga Klien Perdana · sisa {perdana.slotsLeft} dari {perdana.slots} slot
+                  </p>
+                  <p class="disp mt-2 text-[clamp(28px,4vw,40px)]">
+                    {rupiah(perdana.price)} <span class="text-[0.6em] font-semibold text-[#4F5E5A] line-through">{rupiah(perdana.normal)}</span>
+                  </p>
+                  <ul class="mt-4 space-y-2 text-[15px]">
+                    {perdana.terms.map((t) => (
+                      <li class="flex gap-2.5">
+                        <Icon d={CHECK} class="mt-1 h-4 w-4 shrink-0 text-[#0F766E]" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a href={perdanaAsk} target="_blank" rel="noopener" class="btn btn-sun">
+                  <Icon d={WA_ICON} class="h-5 w-5" /> Ambil slot perdana
+                </a>
+              </div>
+            )}
 
             <div class="mt-10 grid gap-6 md:grid-cols-2">
               {k.pakets.map((p) => (

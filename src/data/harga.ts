@@ -37,6 +37,24 @@ export type Kategori = {
   pakets: Paket[];
 };
 
+/**
+ * "Harga Klien Perdana" (founding-client price, user decision 2026-12-15): Landing Page Hemat for
+ * Rp1 jt instead of Rp1,5 jt, for the first 3 clients only, paid in two halves after the trial.
+ * Lower `slotsLeft` when a client takes a slot (also on the home page, public/index.html, and in
+ * closing-kit/README.md); at 0 the offer disappears from /harga.
+ */
+export const perdana = {
+  price: 1_000_000,
+  normal: 1_500_000,
+  slots: 3,
+  slotsLeft: 3,
+  terms: [
+    'Paket Landing Page Hemat, sama persis: domain .com, hosting, perubahan kecil gratis 3 bulan',
+    'Tetap coba 7 hari gratis dulu, lalu bayar 2× Rp500 rb: saat lanjut dan saat tayang',
+    'Gantinya: testimoni singkat, website boleh kami tampilkan sebagai portofolio, dan kredit kecil "Website oleh Mocu Digital" di bawah halaman',
+  ],
+};
+
 /** Lowest listed price of a category, for "mulai Rp…" chips. */
 export const fromPrice = (k: Kategori) =>
   Math.min(...k.pakets.flatMap((p) => (p.price === undefined ? [] : [p.price])));
@@ -198,12 +216,12 @@ export const steps = [
   },
   {
     title: 'Cocok? Baru bayar 50%',
-    tag: 'Rp750 rb',
+    tag: '50%',
     desc: 'Setelah itu kami daftarkan domain .com atas nama Anda. Tidak cocok? Tidak perlu bayar apa pun.',
   },
   {
     title: 'Tayang di domain Anda',
-    tag: 'Rp750 rb',
+    tag: '50%',
     desc: 'Pelunasan saat website sudah aktif di domain Anda. Semua akses diserahkan dan garansi 30 hari berjalan.',
   },
 ];
@@ -213,6 +231,10 @@ export const stepsNote =
   'Alur coba gratis ini untuk paket Landing Page. Untuk Company Profile dan Toko Online, setelah contoh gratis kami kirim penawaran tertulis, lalu pengerjaan dimulai setelah uang muka 50%.';
 
 export const faqs = [
+  {
+    q: 'Apa itu Harga Klien Perdana?',
+    a: 'Kami baru membuka jasa ini, jadi 3 klien pertama mendapat paket Landing Page Hemat seharga Rp1.000.000 (normal Rp1.500.000), dibayar 2× Rp500.000 setelah masa coba. Isi paketnya sama. Gantinya, kami minta testimoni singkat, izin menampilkan website Anda sebagai portofolio, dan kredit kecil \"Website oleh Mocu Digital\" di bagian bawah halaman.',
+  },
   {
     q: 'Benar bisa dicoba dulu sebelum bayar?',
     a: 'Benar, untuk paket Landing Page. Setelah contoh gratis, website Anda tayang 7 hari di alamat kami tanpa label contoh, dan bisa dibagikan ke pelanggan. Kalau cocok, baru bayar 50% dan kami daftarkan domain .com atas nama Anda. Kalau tidak cocok, cukup kabari kami. Tidak ada biaya apa pun.',
@@ -231,7 +253,7 @@ export const faqs = [
   },
   {
     q: 'Apakah saya bisa mengubah isi website sendiri?',
-    a: 'Bisa, untuk paket Company Profile dan Toko Online. Anda mendapatkan akses panel admin beserta pelatihan singkat. Untuk landing page, perubahan cukup dikabari lewat WhatsApp dan kami kerjakan, gratis selama 3 bulan pertama untuk 3 klien pertama; setelah itu bayar per perubahan atau lewat paket perawatan bulanan.',
+    a: 'Bisa, untuk paket Company Profile dan Toko Online. Anda mendapatkan akses panel admin beserta pelatihan singkat. Untuk landing page, perubahan cukup dikabari lewat WhatsApp dan kami kerjakan, gratis selama 3 bulan pertama untuk 3 klien perdana; setelah itu bayar per perubahan atau lewat paket perawatan bulanan.',
   },
   {
     q: 'Berapa biaya payment gateway?',
